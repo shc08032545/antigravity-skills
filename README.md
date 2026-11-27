@@ -40,3 +40,6 @@ cp -r skills/* ~/.gemini/skills/
 - `skills/last30days` — Multi-platform 30-day investigative research (`mvanhorn`)
 - `skills/trader-analyst` — SEC EDGAR 10-Q/10-K/8-K earnings analysis (`Jakeschincariol`)
 - `skills/trader-risk` — Pre-trade stop-loss, R:R & risk-limit gate (`Jakeschincariol`)
+
+### 🔄 Automation & Sync (1)
+- `skills/skills-repo-sync` — Permanent rule & `./sync-skills.sh` script to auto-sync and push every skill creation/update/deletion back to `shc08032545/antigravity-skills` (with secret scan guard)
