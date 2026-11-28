@@ -1,17 +1,17 @@
 ---
 name: hyperframes-studio
-description: สร้างวิดีโอสารคดีสืบสวน v8.1 Hybrid 3 แกน (Real-Footage + Callout 35–40% + Paper Cutout Collage Motion ภาพตัดแปะขอบกระดาษฉีก/เทป/ไดคัทขยับ 2.5D 30–35% + Vox/Johnny Harris Data/Map/Diagram Motion Graphics 30%, 9:16 หรือ 16:9, ยาวไม่เกิน 2 นาที 1:15–1:58 นาที, 30fps, Zero-Repeat) พร้อมสูตรการเล่าเรื่องสืบสวน 5 จังหวะ (Hook 3 วิ → หลักฐานใกล้ตัว → สืบสาวต้นตอ → Beat Drop หักมุม → ทางออกและประโยคปิดคม) + พากย์เสียงไทย 1-Pass (ElevenLabs eleven_v3 Daniel หรือ Google AI Studio TTS Charon, คำอ่านเลขไทย 100%, ตรวจ Pitch F0) + ซับ Karaoke 5–7 คำ + ปก 9:16 คลีนๆ ฝังลงคลิปพร้อมส่ง Telegram/Google Drive ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, หรือขอสร้างสารคดีเล่าเรื่อง
+description: สร้างวิดีโอสารคดีสืบสวน v8.1 Hybrid 3 แกน (Real-Footage + Callout 35–40% + Paper Cutout Collage Motion ภาพตัดแปะขอบกระดาษฉีก/เทป/ไดคัทขยับ 2.5D 30–35% + Vox/Johnny Harris Data/Map/Diagram Motion Graphics 30%, 9:16 หรือ 16:9, ยาวไม่เกิน 2 นาที 1:15–1:58 นาที, 30fps, Zero-Repeat) พร้อมสูตรการเล่าเรื่องสืบสวน 5 จังหวะ (Hook 3 วิ → หลักฐานใกล้ตัว → สืบสาวต้นตอ → Beat Drop หักมุม → ทางออกและประโยคปิดคม) + พากย์เสียงไทย 1-Pass ล็อกเสียงหลักประจำช่อง Google AI Studio TTS Puck (คำอ่านเลขไทย 100%, ตรวจ Pitch F0) + ซับ Karaoke 5–7 คำ + ปก 9:16 คลีนๆ ฝังลงคลิปพร้อมส่ง Telegram/Google Drive ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, หรือขอสร้างสารคดีเล่าเรื่อง
 ---
 # HyperFrames Studio — Hybrid 3-Pillar Real-Footage + Paper Cutout Collage + Motion Graphics Documentary Producer (v8.1 Standard)
 
-เวิร์กโฟลว์มาตรฐานระดับช่อง **Vox / Johnny Harris / MagnatesMedia / YouTuber สืบสวน** สำหรับสร้างวิดีโอสารคดีสืบสวน 9:16 / 16:9 **ความยาวกระชับไม่เกิน 2 นาที (`1:15–1:58 นาที`, ห้ามเกิน `120 วินาที`)** ด้วย `heygen-com/hyperframes` (ผสาน **GSAP / SVG / Lottie / Remotion / Motion Canvas / Manim** ได้ตามความเหมาะสม) + เสียงพากย์ไทย 1-Pass (**ElevenLabs `eleven_v3` Daniel** หรือ **Google AI Studio TTS `gemini-2.5-flash-preview-tts` Charon**) โดยใช้สูตร **Hybrid 3 แกน (Real Footage 35–40% + Paper Cutout Collage Motion 30–35% + Data/Map/Diagram Motion Graphics 30%)** คู่กับ **โครงสร้างการเล่าเรื่องสืบสวน 5 จังหวะ** และ **ล็อกเสียงผู้บรรยายคนเดียว 100% ตลอดทั้งคลิป**
+เวิร์กโฟลว์มาตรฐานระดับช่อง **Vox / Johnny Harris / MagnatesMedia / YouTuber สืบสวน** สำหรับสร้างวิดีโอสารคดีสืบสวน 9:16 / 16:9 **ความยาวกระชับไม่เกิน 2 นาที (`1:15–1:58 นาที`, ห้ามเกิน `120 วินาที`)** ด้วย `heygen-com/hyperframes` (ผสาน **GSAP / SVG / Lottie / Remotion / Motion Canvas / Manim** ได้ตามความเหมาะสม) + เสียงพากย์ไทย 1-Pass **ล็อกเสียงหลักประจำช่อง: Google AI Studio TTS (`gemini-2.5-flash-preview-tts`, เสียง `Puck` — ชายยูทูบเบอร์กระฉับกระเฉง ชัด สไตล์ EP.01)** โดยใช้สูตร **Hybrid 3 แกน (Real Footage 35–40% + Paper Cutout Collage Motion 30–35% + Data/Map/Diagram Motion Graphics 30%)** คู่กับ **โครงสร้างการเล่าเรื่องสืบสวน 5 จังหวะ** และ **ล็อกเสียงผู้บรรยายคนเดียว 100% ตลอดทั้งคลิป**
 
 ## สภาพแวดล้อมบน VM
 - **Workspace:** `/home/antigravity/shc08032545/hyperframes-studio`
 - **Video Toolkit เสริม:** `/home/antigravity/video-toolkit` (ติดตั้งครบ `remotion v4`, `@motion-canvas/core`, `@revideo`, `manim v0.22`, `lottie-web`, `@rive-app/canvas`, `shadcn`, `moviepy`, `auto-editor`, `ffmpeg`)
 - **HyperFrames CLI:** global `hyperframes` (`v0.9.92`)
 - **FFmpeg & FFprobe:** `/home/antigravity/.local/bin/ffmpeg` และ `ffprobe` (ตั้ง `PATH="$HOME/.local/bin:$PATH"` ก่อนรัน `hyperframes render`)
-- **API Keys (ห้าม print/echo เด็ดขาด!):** `ELEVENLABS_API_KEY` และ `ELEVENLABS_VOICE_ID=onwK4e9ZLuTAKqWW03F9` (**`Daniel`**) ใน `/home/antigravity/.env` (และ `hyperframes-studio/.env`) และ `GOOGLE_API_KEY` ใน `/home/antigravity/TradingAgents/.env` (ใช้สำหรับ **Google AI Studio TTS `Charon`** และ alignment)
+- **API Keys (ห้าม print/echo เด็ดขาด!):** `GOOGLE_API_KEY` ใน `/home/antigravity/TradingAgents/.env` (ใช้สำหรับ **Google AI Studio TTS `Puck`** เสียงหลักประจำช่อง และ Gemini 2.5 Flash alignment) และ `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID=onwK4e9ZLuTAKqWW03F9` (**`Daniel`**) ใน `/home/antigravity/.env` (ใช้เฉพาะเมื่อผู้ใช้สั่งเปลี่ยนเสียง)
 - **Google Drive Output Folder:** `hyperframes-studio` (`ID: 1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`) — ใช้อัปโหลดผ่าน `gdrive mutate upload <file> --parent 1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`
 
 ---
@@ -31,12 +31,11 @@ description: สร้างวิดีโอสารคดีสืบสว�
 - **1 ช็อต = 1 ไอเดียหลัก:** ภาพตัดแปะ กราฟ และฟุตเทจต้องทำหน้าที่ *ขยายความและเล่าเรื่อง* ไม่ใช่แค่แปะภาพพื้นหลังเฉยๆ
 - ความยาวบทพากย์เป้าหมาย **`~1,220–1,650 ตัวอักษรไทย`** เพื่อคุมเวลาสุดท้ายหลังปรับสปีดให้อยู่ใน **`1:20–1:55 นาที`** เสมอ
 
-### 2. Strict Single-Voice Lock + Spoken-Thai Numbers Rule + Max 2 Minutes Cap (`≤ 118 วินาที`)
+### 2. Strict Single-Voice Lock (LOCKED DEFAULT: `Puck`) + Spoken-Thai Numbers Rule + Max 2 Minutes Cap (`≤ 118 วินาที`)
+- **ล็อกเสียงหลักประจำช่อง (Permanent Default Voice):** **Google AI Studio TTS (`gemini-2.5-flash-preview-tts`, 1 Single-Pass API Call เดียว) เสียง `Puck`** (ชายยูทูบเบอร์กระฉับกระเฉง ชัด สไตล์ EP.01) + จับเวลาทุกประโยคด้วย `gemini-2.5-flash` audio alignment — **ห้ามเปลี่ยนเสียงเป็นเสียงอื่นโดยไม่รับคำสั่ง ห้ามแบ่งยิงหลายรีเควสต์ และห้ามผสมข้ามโมเดลในตอนเดียวกันเด็ดขาด!**
+  - *(ตัวเลือกสำรองเฉพาะเมื่อผู้ใช้ระบุสั่งเอง: Google AI Studio `Charon` หรือ ElevenLabs `eleven_v3` `Daniel`)*
 - **บังคับแปลงตัวเลขทุกตัวในบทส่งเข้า TTS เป็นคำอ่านภาษาไทย 100%** (ห้ามมีเลข `0–9`, เครื่องหมาย `%`, คอมมา, หรือคำอังกฤษในข้อความที่ส่งเข้า TTS เด็ดขาด! เช่น `2569` → `สองพันห้าร้อยหกสิบเก้า`, `85%` → `แปดสิบห้าเปอร์เซ็นต์`, `382` → `สามร้อยแปดสิบสอง`, `สสส.` → `สอ สอ สอ`) — **ในขณะที่ซับ Karaoke และกราฟิกบนหน้าจอยังคงแสดงตัวเลขอารบิก (`0–9`) ชัดเจน!**
-- **เลือกเสียงได้ 2 ค่ายตามที่ผู้ใช้สั่ง (1-Pass เสียงเดียวตลอดคลิป 100%):**
-  - **ElevenLabs `eleven_v3`** (`language_code: "th"`, `/with-timestamps`) ใช้เสียง **`Daniel` (`onwK4e9ZLuTAKqWW03F9`)**
-  - **Google AI Studio TTS** (`gemini-2.5-flash-preview-tts`, 1 Single-Pass API Call เดียว) ใช้เสียง **`Charon`** (ชายทุ้มสืบสวน) + จับเวลา 40 ประโยคด้วย `gemini-2.5-flash` audio alignment — **ห้ามแบ่งยิงหลายรีเควสต์ และห้ามผสมข้ามโมเดล `2.5` กับ `3.1` ในตอนเดียวกันเด็ดขาด!**
-- **Mandatory Voice Pitch QA Gate (ตรวจก่อนเรนเดอร์ทุกครั้ง!):** วัดค่า `F0` pitch เฉลี่ยทุกช่วง 15 วินาที หากช่วงใดเพี้ยนเกิน `±30 Hz` หรือหลุดเกิน `175 Hz` (เสียงชาย) ให้ทิ้งและเจนใหม่ทั้งคลิปทันที
+- **Mandatory Voice Pitch QA Gate (ตรวจก่อนเรนเดอร์ทุกครั้ง!):** วัดค่า `F0` pitch เฉลี่ยทุกช่วง 15 วินาที หากช่วงใดเพี้ยนจากค่ากลางเกิน **`±30 Hz`** หรือหลุดเกณฑ์เสียงชาย (`Puck: > 215 Hz`, `Charon/Daniel: > 175 Hz`) ให้ทิ้งและเจนใหม่ทั้งคลิปทันที
 - ปรับความเร็วเสียงกระชับสไตล์สารคดี (`1.15x–1.32x`) และล็อกความยาวรวมสุดท้ายต้อง **`≤ 118.0 วินาที`**
 
 ### 3. Hybrid 3-Pillar Visual Architecture (18–24 ช็อต • Zero-Repeat)
