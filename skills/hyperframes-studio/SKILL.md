@@ -1,10 +1,10 @@
 ---
 name: hyperframes-studio
-description: 'สร้างวิดีโอสารคดีสืบสวน/เล่าเรื่อง v8.3 Adaptive Storytelling (เลือกสูตรเล่าเรื่องให้เข้ากับหัวข้ออัตโนมัติ: Mystery Thriller / Bar-Talk / Fast-Hook 60 วิ • Show-Don''t-Tell ตัดรายละเอียดรก เหลือ 2–3 ตัวเลขจำติดหัว • ตอนจบคำถามปลายเปิดคมๆ ชวนคิดและชวนคอมเมนต์เหมือนเดิม) + Hybrid 3 แกน (Real+Callout 35–40% + Paper Cutout Collage Motion ขอบกระดาษฉีก/เทป/2.5D 30–35% + Vox Data/Map/Diagram 30%, 9:16 หรือ 16:9, กระชับ 1:00–1:35 นาที ไม่เกิน 2 นาที, 30fps, Zero-Repeat) + ล็อกเสียงหลักประจำช่อง Google AI Studio TTS Puck 1-Pass (คำอ่านเลขไทย 100%, ตรวจ Pitch F0) + ซับ Karaoke 5–7 คำ + ปก 9:16 คลีนๆ พร้อมส่ง Telegram/Google Drive ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, หรือขอสร้างสารคดีเล่าเรื่อง'
+description: 'สร้างวิดีโอสารคดีสืบสวน/เล่าเรื่อง v8.3 Adaptive Storytelling (เลือกสูตรเล่าเรื่องให้เข้ากับหัวข้ออัตโนมัติ: Mystery Thriller / Bar-Talk / Fast-Hook 60 วิ • Show-Don''t-Tell ตัดรายละเอียดรก เหลือ 2–3 ตัวเลขจำติดหัว • ตอนจบคำถามปลายเปิดคมๆ ชวนคิดและชวนคอมเมนต์เหมือนเดิม) + Hybrid 3 แกน (Real+Callout 35–40% + Paper Cutout Collage Motion ขอบกระดาษฉีก/เทป/2.5D 30–35% + Vox Data/Map/Diagram 30%, 9:16 หรือ 16:9, กระชับ 1:00–1:35 นาที ไม่เกิน 2 นาที, 30fps, Zero-Repeat) + ล็อกเสียงหลักประจำช่อง Google AI Studio TTS Puck 1-Pass (คำอ่านเลขไทย 100%, ล็อก Pitch F0 ~106Hz & drift ≤ ±14Hz) + ซับ Karaoke TikTok Safe Zone (bottom: 410px) + ปก 9:16 คลีนๆ พร้อมส่ง Telegram/Google Drive ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, หรือขอสร้างสารคดีเล่าเรื่อง'
 ---
 # HyperFrames Studio — Adaptive Storytelling + Hybrid 3-Pillar Documentary Producer (v8.3 Standard)
 
-เวิร์กโฟลว์มาตรฐานระดับช่อง **Vox / Johnny Harris / Fern / MagnatesMedia / YouTuber เล่าเรื่องล้านวิว** สำหรับสร้างวิดีโอสารคดีสืบสวนและเรื่องที่คนไม่เคยรู้ 9:16 / 16:9 **ความยาวกระชับ 1:00–1:35 นาที (`60–95 วินาที`, ห้ามเกิน `118 วินาที`)** ด้วย `heygen-com/hyperframes` (ผสาน **GSAP / SVG / Lottie / Remotion / Motion Canvas / Manim** ได้ตามความเหมาะสม) + เสียงพากย์ไทย 1-Pass **ล็อกเสียงหลักประจำช่อง: Google AI Studio TTS (`gemini-2.5-flash-preview-tts`, เสียง `Puck` — ชายยูทูบเบอร์กระฉับกระเฉง ชัด สไตล์ EP.01)** โดยใช้ **Adaptive Storytelling Engine** ที่เลือกโครงสร้างเล่าเรื่องให้เข้ากับแต่ละหัวข้ออัตโนมัติ + **ตอนจบคำถามปลายเปิดคมๆ ชวนคิดและชวนคอมเมนต์** คู่กับ **Hybrid 3 แกน (Real Footage 35–40% + Paper Cutout Collage Motion 30–35% + Data/Map/Diagram Motion Graphics 30%)**
+เวิร์กโฟลว์มาตรฐานระดับช่อง **Vox / Johnny Harris / Fern / MagnatesMedia / YouTuber เล่าเรื่องล้านวิว** สำหรับสร้างวิดีโอสารคดีสืบสวนและเรื่องที่คนไม่เคยรู้ 9:16 / 16:9 **ความยาวกระชับ 1:00–1:35 นาที (`60–95 วินาที`, ห้ามเกิน `118 วินาที`)** ด้วย `heygen-com/hyperframes` (ผสาน **GSAP / SVG / Lottie / Remotion / Motion Canvas / Manim** ได้ตามความเหมาะสม) + เสียงพากย์ไทย 1-Pass **ล็อกเสียงหลักประจำช่อง: Google AI Studio TTS (`gemini-2.5-flash-preview-tts`, เสียง `Puck` — ล็อก Pitch F0 `~106 Hz`, `drift ≤ ±14 Hz`)** โดยใช้ **Adaptive Storytelling Engine** ที่เลือกโครงสร้างเล่าเรื่องให้เข้ากับแต่ละหัวข้ออัตโนมัติ + **ตอนจบคำถามปลายเปิดคมๆ ชวนคิดและชวนคอมเมนต์** คู่กับ **Hybrid 3 แกน (Real Footage 35–40% + Paper Cutout Collage Motion 30–35% + Data/Map/Diagram Motion Graphics 30%)**
 
 ## สภาพแวดล้อมบน VM
 - **Workspace:** `/home/antigravity/shc08032545/hyperframes-studio`
@@ -36,11 +36,14 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 - ภาษาพูดไทยธรรมชาติ คม กระชับ ห้ามเกริ่น *"สวัสดีครับวันนี้เราจะมาพูดถึง..."* ห้ามใช้แพทเทิร์น AI เช่น *"ไม่ใช่แค่ X แต่คือ Y"* ซ้ำๆ
 - **1 ช็อต = 1 ไอเดีย/1 จังหวะอารมณ์:** ภาพตัดแปะ กราฟ และฟุตเทจต้องทำหน้าที่ *ขยายความและเล่าเรื่อง* ไม่ใช่แค่แปะภาพพื้นหลัง
 
-### 2. Strict Single-Voice Lock (LOCKED DEFAULT: `Puck`) + Spoken-Thai Numbers Rule + Max 2 Minutes Cap (`≤ 118 วินาที`)
+### 2. Strict Single-Voice Lock (LOCKED DEFAULT: `Puck` • Pitch `106 Hz` • Drift `≤ ±14 Hz`) + Spoken-Thai Numbers Rule + Max 2 Minutes Cap (`≤ 118 วินาที`)
 - **ล็อกเสียงหลักประจำช่อง (Permanent Default Voice):** **Google AI Studio TTS (`gemini-2.5-flash-preview-tts`, 1 Single-Pass API Call เดียว) เสียง `Puck`** (ชายยูทูบเบอร์กระฉับกระเฉง ชัด สไตล์ EP.01) + จับเวลาทุกประโยคด้วย `gemini-2.5-flash` audio alignment — **ห้ามเปลี่ยนเสียงเป็นเสียงอื่นโดยไม่รับคำสั่ง ห้ามแบ่งยิงหลายรีเควสต์ และห้ามผสมข้ามโมเดลในตอนเดียวกันเด็ดขาด!**
   - *(ตัวเลือกสำรองเฉพาะเมื่อผู้ใช้ระบุสั่งเอง: Google AI Studio `Charon` หรือ ElevenLabs `eleven_v3` `Daniel`)*
 - **บังคับแปลงตัวเลขทุกตัวในบทส่งเข้า TTS เป็นคำอ่านภาษาไทย 100%** (ห้ามมีเลข `0–9`, เครื่องหมาย `%`, คอมมา, หรือคำอังกฤษในข้อความที่ส่งเข้า TTS เด็ดขาด! เช่น `2569` → `สองพันห้าร้อยหกสิบเก้า`, `85%` → `แปดสิบห้าเปอร์เซ็นต์`, `382` → `สามร้อยแปดสิบสอง`, `สสส.` → `สอ สอ สอ`) — **ในขณะที่ซับ Karaoke และกราฟิกบนหน้าจอยังคงแสดงตัวเลขอารบิก (`0–9`) ชัดเจน!**
-- **Mandatory Voice Pitch QA Gate (ตรวจก่อนเรนเดอร์ทุกครั้ง!):** วัดค่า `F0` pitch เฉลี่ยทุกช่วง 15 วินาที หากช่วงใดเพี้ยนจากค่ากลางเกิน **`±30 Hz`** หรือหลุดเกณฑ์เสียงชาย (`Puck: > 215 Hz`, `Charon/Daniel: > 175 Hz`) ให้ทิ้งและเจนใหม่ทั้งคลิปทันที
+- **🔒 Mandatory Voice Pitch & Drift Lock (`106 Hz` / `±14 Hz` — บังคับตรวจก่อนเรนเดอร์ทุกตอน!):**
+  - วัดค่า `F0` pitch เฉลี่ยทุกช่วง 15 วินาที
+  - **Drift Lock:** ค่า `max_drift_hz` ต้อง **`≤ 14.0 Hz`** เสมอ (หากเพี้ยนเกิน `±14 Hz` ให้ทิ้งและเจนใหม่ทั้งคลิปทันที!)
+  - **Pitch Lock (`106 Hz`):** หากค่ากลาง `F0` ของไฟล์ดิบอยู่ในเกณฑ์เสียงชายปกติ (`94–118 Hz`, `drift ≤ 14.0 Hz`) แต่ไม่ได้อยู่ที่ `105–107 Hz` ให้จูนล็อกค่ากลางเข้าหา **`106.0 Hz`** อย่างเนียนตาด้วย FFmpeg `rubberband=pitch=<106.0/median>:formant=preserved` แล้ววัด `F0` ซ้ำยืนยันว่าได้ **`median 105–107 Hz` (เป้า `106 Hz`) และ `drift ≤ ±14.0 Hz`** ทุกตอน เพื่อให้เสียงประจำช่องเอกลักษณ์เดียวกัน 100%!
 - ปรับความเร็วเสียงกระชับสไตล์ยูทูบเบอร์ (`1.12x–1.24x`) และล็อกความยาวรวมสุดท้ายเป้าหมาย **`60–95 วินาที`** (ห้ามเกิน `118.0 วินาที` เด็ดขาด!)
 
 ### 3. Hybrid 3-Pillar Visual Architecture (14–20 ช็อต • Zero-Repeat)
