@@ -60,10 +60,12 @@ description: 'สร้างวิดีโอสารคดีสืบสว
     5. **Beat Drop Impact Kinetic Typo:** ตัวเลข/คำสำคัญยักษ์กระแทกจอหลัง `0.34s` Beat Drop Silence
 - **Zero-Repeat & Visual QA:** ห้ามวนใช้ `<video>` หรือภาพซ้ำในตอนเดียวกัน ห้ามรีไซเคิลภาพจากตอนก่อนหน้า และต้องตรวจทุกภาพ/คลิปผ่าน Contact Sheet ด้วย `view_file` ก่อนเรนเดอร์เสมอ
 
-### 4. ภาษาไทยล้วน 100% + ตัวเลขอารบิก (`0–9`) + ซับลอย Karaoke 5–7 คำ
+### 4. ภาษาไทยล้วน 100% + ตัวเลขอารบิก (`0–9`) + ซับลอย Karaoke TikTok Safe Zone (`bottom: 410px`)
 - เสียงพากย์ ซับ และข้อความกราฟิกบนหน้าจอเป็น **ภาษาไทยล้วน 100%** ห้ามมีคำ/ตัวย่ออังกฤษ (เช่น ห้ามใช้ `vs` ให้ใช้ `เทียบกับ`)
 - ตัวเลขบนหน้าจอใช้ **ตัวเลขอารบิก (`0–9`) เสมอ** (บทส่ง TTS ใช้คำอ่านไทย 100%)
-- **ซับลอยไร้กล่อง Active Word-Sweep Karaoke (`z-index: 72`, 1 บรรทัดสั้น 4–7 คำ)** ห้ามตัดกลางคำไทย ห้ามล้นขอบจอ และจัดกราฟิกทั้งหมดให้อยู่เหนือโซนซับอย่างชัดเจน
+- **กฎตำแหน่งซับลอย TikTok / Reels / Shorts Safe Zone (บังคับทุกตอน 9:16!):**
+  - วาง `#karaoke-wrap` ไว้ที่ **`bottom: 400px–430px`** (ค่ามาตรฐาน **`bottom: 410px`** บนจอ `1080×1920`, `z-index: 72`) เพื่อให้ลอยพ้นโซนชื่อบัญชี แคปชั่น แฮชแท็ก และแถบเสียงด้านล่างของ TikTok/Reels/Shorts 100% — **ห้ามวางต่ำกว่า `bottom: 380px` เด็ดขาด!**
+  - ซับลอยไร้กล่อง Active Word-Sweep Karaoke **1 บรรทัดสั้น 4–7 คำ** เว้นวรรคระหว่างคำชัดเจน ห้ามตัดกลางคำไทย ห้ามล้นขอบจอ และจัดวางการ์ด/กราฟิกทั้งหมดให้อยู่เหนือระดับ `y <= 1360px` (`bottom >= 560px`) เพื่อไม่ให้ชนกับซับ
 
 ### 5. Clean Cinema Canvas + HyperFrames StaticGuard 0 Errors
 - ห้ามมี Progress bar หรือแถบ Chapter ค้างด้านบน (แสดงพาดหัว Hook เฉพาะ `0–3.2s` แล้วหายไป)
@@ -71,9 +73,9 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 - วาง `<video>` และ `<audio>` ทั้งหมดเป็น **ลูกโดยตรงของ `#root`**, แปลงวิดีโอเป็น H.264 30fps `720×1280` `-g 15 -an -movflags +faststart`, ใช้ **`preload="auto"`** (ห้าม `preload="none"`!), ตรวจ `hyperframes lint` ให้ได้ **`0 error(s)`**
 - ห้ามสร้าง symlink ภายในโฟลเดอร์โปรเจกต์ (เรนเดอร์ Cover ใน `/tmp/...` เสมอ)
 
-### 6. เรนเดอร์ 30fps เสถียร (`-w 1`) + Lossless Concat (`decode_errors: 0`) + ปก 9:16 คลีนๆ + ส่งมอบ
+### 6. เรนเดอร์ 30fps เสถียร (`-w 1 --low-memory-mode`) + Lossless Concat (`decode_errors: 0`) + ปก 9:16 คลีนๆ + ส่งมอบ
 - พรีวิว **Contact Sheet 12 ฉาก** ด้วย `hyperframes snapshot` และตรวจด้วย `view_file` ก่อนเรนเดอร์ 30fps เสมอ
-- เรนเดอร์ `-f 30 -w 1 -q standard` แบ่งช่วงละ **`20–28 วินาที`** ผ่าน `render_chunk_safe.py` → ต่อวิดีโอด้วย **FFmpeg Lossless Concat Demuxer (`-f concat -safe 0 -c:v copy`) + เสียงมาสเตอร์ต่อเนื่อง (`-c:a copy`)** (Pass 1) → ฝังปก 9:16 คลีนๆ ด้วย Pass 2 แยกต่างหาก (`attached_pic=1`, ห้ามใส่ `-shortest`!)
+- เรนเดอร์ `-f 30 -w 1 -q standard --low-memory-mode --experimental-fast-capture=false` แบ่งช่วงละ **`~20 วินาที`** ผ่าน `render_chunk_safe.py` (watchdog 60s) → ต่อวิดีโอด้วย **FFmpeg Lossless Concat Demuxer (`-f concat -safe 0 -c:v copy`) + เสียงมาสเตอร์ต่อเนื่อง (`-c:a copy`)** (Pass 1) → ฝังปก 9:16 คลีนๆ ด้วย Pass 2 แยกต่างหาก (`attached_pic=1`, ห้ามใส่ `-shortest`!)
 - **Mandatory Post-Render Decode QA:** รัน `ffmpeg -v error -i <final.mp4> -f null -` ต้องได้ **`decode_errors: 0`**, ความยาว `≤ 118.0s`, `attached_pic=1`, ขนาด `< 45 MB`
 - สร้าง **Cover Thumbnail 9:16 (`1080×1920`) แบบคลีน** (พาดหัวไทยใหญ่ชัด 2–3 บรรทัด + ภาพหลักเดี่ยวเต็มจอ **ห้ามใส่กล่องสถิติรกตา**)
 - ส่งทั้ง **คลิป + รูปปก + กล่อง Copy รวม Title + 5 Hashtags ในกล่องเดียว** เข้า Telegram (`< 50 MB`, ใส่ `< /dev/null` ตอนส่ง media ด้วย `send-reply.js`) และอัปโหลดขึ้น Google Drive (`hyperframes-studio`)
