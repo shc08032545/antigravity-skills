@@ -4,30 +4,22 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 ---
 # HyperFrames Studio — Pro Documentary Engine (v9.0 Standard)
 
-เวิร์กโฟลว์ระดับสตูดิโอ **Vox / Johnny Harris / Fern / MagnatesMedia / The Standard** สำหรับสร้างวิดีโอสารคดีสืบสวนและเรื่องลับไทย 9:16 / 16:9 **ความยาวกระชับ 1:00–1:35 นาที (`60–95 วินาที`, ห้ามเกิน `118 วินาที`)** ด้วย `heygen-com/hyperframes` + **HyperFrames v9.0 Pro Engine (`/home/antigravity/shc08032545/hyperframes-studio/v9_engine/`)** + เสียงพากย์ไทย 1-Pass **ล็อกเสียงหลักประจำช่อง: Google AI Studio `gemini-3.8-flash-tts` (`Puck` • Pitch F0 `~106 Hz` • `drift ≤ ±14 Hz` • Broadcast Mastering `-14 LUFS`)**
+เวิร์กโฟลว์ระดับสตูดิโอ **Vox / Johnny Harris / Fern / MagnatesMedia / The Standard** สำหรับสร้างวิดีโอสารคดีสืบสวนและเรื่องลับไทย 9:16 / 16:9 **ความยาวกระชับ 1:00–1:35 นาที (`60–95 วินาที`, ห้ามเกิน `118 วินาที`)** ด้วย `heygen-com/hyperframes` + **HyperFrames v9.0 Pro Engine (`/home/antigravity/shc08032545/hyperframes-studio/v9_engine/`)** + เสียงพากย์ไทย 1-Pass **ล็อกเสียงหลักประจำช่อง: Google AI Studio `gemini-3.8-flash-tts` (`Puck` • Pure-Script Only • Verbatim Audio QC ≥ 9/10 • Broadcast Mastering `-14 LUFS`)**
 
 ## โครงสร้าง v9.0 Pro Engine (`/home/antigravity/shc08032545/hyperframes-studio/v9_engine/`)
 1. **`build_sound_library.py` & `assets/sfx/` + `assets/bgm/`:** คลัง Foley SFX จริง (Mixkit + Studio Foley: `camera_shutter`, `paper_tear`, `stamp_hit`, `type_tick`, `tape_rip`, `marker_swipe`, `sub_boom`, `riser`, `whoosh_soft`, `brand_intro`) และ BGM 4 มู้ด 48kHz Stereo (`mystery`, `bartalk`, `tension`, `reveal`)
-2. **`audio_master.py`:** ระบบมาสเตอร์เสียงระดับออกอากาศ:
-   - ล็อก `gemini-3.8-flash-tts` (`Puck`, 1-Pass, ตรวจ `RIFF` WAV อัตโนมัติ, สำรอง `gemini-3.8-flash-lite-tts` เฉพาะตอนติด 429)
-   - ล็อก Pitch F0 `~106.0 Hz` (`drift ≤ 14.0 Hz`) ด้วย `rubberband=pitch=<106.0/median>:formant=preserved`
-   - **Shure SM7B Warm Broadcast Voice Chain** (Highpass 75Hz + Warm Body 185Hz + Nasal Cut 420Hz + Presence 3.4kHz + Air 9.5kHz + Vocal Comp)
-   - **Auto-Ducking BGM** ด้วย FFmpeg `sidechaincompress` + **Frame-Accurate SFX Cue Mixer** + **0.8s Channel Signature Intro**
-   - **2-Pass EBU R128 Broadcast Loudness Mastering (`-14 LUFS`, True Peak `-1.0 dBTP`)**
-3. **`geo_map.py`:** แผนที่ประเทศไทย/ภูมิภาคของจริงแบบ **ไร้ลายน้ำ 100%** (Esri World Dark Gray Base / Esri World Imagery Satellite / Esri Physical / OSM) พร้อมฟังก์ชันคำนวณพิกัด `(lat, lon) → (px, py)` ตรงจุดเป๊ะสำหรับวาดเส้นทางวิ่งและหมุดปัก
+2. **`audio_master.py`:** ระบบมาสเตอร์เสียงระดับออกอากาศ + ด่านบังคับ **Verbatim Audio QC Gate (`verify_audio_qc`)**:
+   - **🚨 กฎเหล็ก `gemini-3.8-flash-tts` (ห้ามละเมิดเด็ดขาด!):** โมเดล `gemini-3.8-*` อ่านข้อความทุกตัวอักษรที่อยู่ใน `contents` ออกเสียงทั้งหมด — **ห้ามใส่คำสั่ง style prompt นำหน้าบทพูดใน `contents` เด็ดขาด!** ให้ส่ง **เฉพาะบทพูดภาษาไทยล้วน (Pure Spoken Thai Script Only)** เท่านั้น + ตรวจ `RIFF` WAV อัตโนมัติ (สำรอง `gemini-3.8-flash-lite-tts` เฉพาะตอนติด 429)
+   - **คุมวรรณยุกต์ไทยคมชัด:** ใช้ `atempo=1.12` + จูน Pitch นุ่มๆ จำกัดไว้ไม่เกิน `±7%` (`[0.93, 1.07]`) เพื่อไม่ให้เสียงเพี้ยนหรือบิดวรรณยุกต์ไทย (`drift ≤ 14.0 Hz`)
+   - **Shure SM7B Warm Broadcast Voice Chain** + **Auto-Ducking BGM (`-19.5 dB` + `sidechaincompress`)** + **Foley SFX (`-10` ถึง `-12 dB`)** + **2-Pass EBU R128 (`-14 LUFS`, `-1.0 dBTP`)**
+   - **🚨 Mandatory Verbatim Audio QC Gate (`verify_audio_qc`):** บังคับถอดเสียงจริงด้วย `gemini-3-flash-preview` ทั้งหลังเจนเสียงดิบ, หลังมาสเตอร์, และ **บนไฟล์ MP4 ตัวสุดท้ายก่อนส่งเข้า Telegram ทุกครั้ง!** ต้องผ่าน `prompt_leak_detected: false`, `starts_with_expected_opening: true`, `intelligibility_score >= 9/10`, และ `issues: []`!
+3. **`geo_map.py`:** แผนที่ประเทศไทย/ภูมิภาคของจริงแบบ **ไร้ลายน้ำ 100%** (Esri World Dark Gray Base / Esri World Imagery Satellite / Esri Physical / OSM) พร้อมคำนวณพิกัด `(lat, lon) → (px, py)` ตรงจุดเป๊ะ (บันทึกเป็น JPEG `< 500 KB` หากเป็นภาพดาวเทียมเพื่อให้ HyperFrames inline ได้ทันที)
 4. **`brand_kit.json`:** ชุด Brand Identity ประจำช่องถาวร (`เรื่องลับไทย` • Editorial Obsidian `#121316`, Archival Paper `#F4EFE6`, Signal Red `#D63A2E`, Archival Amber `#D89B28`, ฟอนต์ `Noto Sans Thai` + `Noto Serif Thai`, Zero Neon/Glow, ป้ายเครดิต `ที่มา: ...` และ 16mm Film Grain)
-5. **`component_engine.py`:** Modular Scene Engine **7 Templates มาตรฐาน** (ผ่าน `hyperframes lint: 0 error(s)` อัตโนมัติ พร้อม `window.__timelines["main"]`, TikTok Safe Zone Karaoke `bottom: 410px`, และ `<video preload="auto">` ลูกตรง `#root`):
-   - `real_callout` — ฟุตเทจจริง/ภาพข่าว HD + Callout + Source Badge
-   - `paper_collage` — ภาพตัดแปะขอบกระดาษฉีก + เทปกาว + Stop-motion 2.5D wobble
-   - `thai_geo_map` — แผนที่ Esri จริง + เส้นทาง SVG วิ่ง + กล้อง 2.5D Pan/Zoom
-   - `article_highlight` — หน้าข่าว/เอกสารทางการบนกระดาษครีม + ปากกาไฮไลต์ปาดหลังตัวหนังสือทีละวลี (`isolation: isolate`, ห้าม Neon)
-   - `scale_analogy` — ตัวเลขวิ่ง `tabular-nums` + เทียบสเกลเห็นภาพ + กราฟแท่งเปรียบเทียบ
-   - `beat_drop` — จังหวะเงียบ `0.34s` + คำสำคัญ/ตัวเลขยักษ์กระแทกจอ
-   - `open_question` — การ์ดปิดท้ายคำถามปลายเปิดชวนคิดและชวนคอมเมนต์
-6. **`qa_checker.py`:** ประตูตรวจ QA อัตโนมัติทั้ง Pre-Render (100% ภาษาไทย, TikTok Safe Zone `bottom >= 380px`, Zero-Repeat media, ห้าม `backdrop-filter`/`transition`, `hyperframes lint == 0 error(s)`) และ Post-Render (`decode_errors == 0`, `≤ 118s`, `< 45 MB`, `attached_pic == 1`, `-15.5` ถึง `-12.5 LUFS`)
-7. **`hook_cover_lab.py`:** สร้างปก 9:16 คลีนๆ **2 เวอร์ชัน (A: Investigative Dramatic vs B: Editorial Paper)** + ภาพเทียบ A/B พร้อมกรอบ **3:4 TikTok/Reels Profile Grid Safe Zone** กันหัวข้อโดนตัด
-8. **`carousel_gen.py`:** แตก 1 ตอนเป็น **5 สไลด์ Editorial Carousel (`1080×1350`, 4:5)** พร้อมภาพ Contact Strip สำหรับลง TikTok Photo Mode / Instagram / Facebook
-9. **`episode_tracker.py` & `render_safe.py`:** ตารางเก็บสถิติทุกตอน (`EPISODE_TRACKER.md` + `episode_tracker.json`) เพื่อวิเคราะห์ว่าสูตรไหน/ปกแบบไหนยอดวิวสูงสุด และตัวเรนเดอร์ 30fps แบบแบ่งช่วง ~20 วิ (`--low-memory-mode --experimental-fast-capture=false`, watchdog 60 วิ, Lossless Concat + Pass 2 ฝังปก `attached_pic=1` ห้ามใส่ `-shortest`)
+5. **`component_engine.py`:** Modular Scene Engine **7 Templates มาตรฐาน** (`real_callout`, `paper_collage`, `thai_geo_map`, `article_highlight`, `scale_analogy`, `beat_drop`, `open_question`) ผ่าน `hyperframes lint: 0 error(s)` อัตโนมัติ พร้อม `window.__timelines["main"]`, TikTok Safe Zone Karaoke `bottom: 410px`, และ `<video preload="auto">` ลูกตรง `#root`
+6. **`qa_checker.py`:** ประตูตรวจ QA อัตโนมัติทั้ง Pre-Render (100% ภาษาไทย, TikTok Safe Zone `bottom >= 380px`, Zero-Repeat media, `hyperframes lint == 0 error(s)`) และ Post-Render (`decode_errors == 0`, `≤ 118s`, `< 45 MB`, `attached_pic == 1`, `-15.5` ถึง `-12.5 LUFS`)
+7. **`hook_cover_lab.py`:** สร้างปก 9:16 คลีนๆ **2 เวอร์ชัน (A: Investigative Dramatic vs B: Editorial Paper)** + ภาพเทียบ A/B พร้อมกรอบ **3:4 TikTok/Reels Profile Grid Safe Zone**
+8. **`carousel_gen.py`:** แตก 1 ตอนเป็น **5 สไลด์ Editorial Carousel (`1080×1350`, 4:5)** สำหรับ TikTok Photo Mode / Instagram / Facebook
+9. **`episode_tracker.py` & `render_safe.py`:** ตารางเก็บสถิติทุกตอน (`EPISODE_TRACKER.md`) และตัวเรนเดอร์ 30fps แบบแบ่งช่วงพร้อม non-blocking `select.select()` watchdog + Lossless Concat + Pass 2 ฝังปก `attached_pic=1` (ห้ามใส่ `-shortest`)
 
 ## สภาพแวดล้อมและปลายทาง
 - **Workspace:** `/home/antigravity/shc08032545/hyperframes-studio`
@@ -43,22 +35,20 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 1. **Max 3 Killer Numbers Rule:** คัดเฉพาะ **2–3 ตัวเลขที่ช็อกและจำติดหัวที่สุด** แล้วแปลงเป็น Visual Analogy เห็นภาพทันที
 2. **No PSA / No Lecture Rule:** ห้ามสอนข้อ 1, 2, 3 ยาวๆ แบบกรมประชาสัมพันธ์
 3. **Show, Don't Tell:** บทพากย์เป้าหมาย **`~850–1,200 ตัวอักษรไทย`** เพื่อคุมเวลาสุดท้ายที่ **`1:00–1:35 นาที`** (`60–95 วินาที`, ห้ามเกิน `118.0 วินาที`)
-4. **เลือกสูตรเล่าเรื่องอัตโนมัติ:** `Mystery Thriller` / `Bar-Talk` / `Fast-Hook 60 วิ` พร้อมระบุเหตุผลในแผน
+4. **เลือกสูตรเล่าเรื่องอัตโนมัติ:** `Mystery Thriller` / `Bar-Talk` / `Fast-Hook 60 วิ`
 5. **💬 ตอนจบคำถามปลายเปิดชวนคอมเมนต์ (บังคับทุกตอน!):** ปิดท้ายด้วยคำถามปลายเปิดคมๆ ผูกตรงกับปมของเรื่อง
 6. **ภาษาไทยล้วน 100% + เลขอารบิกบนจอ (`0–9`) + คำอ่านไทย 100% ในบทส่ง TTS**
 
-### 2. Strict Audio Lock (`gemini-3.8-flash-tts` • `Puck` • `106 Hz` • `-14 LUFS`)
-- ใช้ `v9_engine/audio_master.py` ทุกตอน: 1-Pass `gemini-3.8-flash-tts` (`Puck`, ตรวจ `RIFF` WAV) → ล็อก Pitch `106.0 Hz` (`drift ≤ ±14.0 Hz`) → Shure SM7B Warm EQ → 4-Mood BGM Sidechain Auto-Ducking → Foley SFX ซิงก์ตรงจังหวะ → 2-Pass EBU R128 `-14 LUFS`
+### 2. Strict Audio Lock & Mandatory Verbatim Audio QC
+- ใช้ `v9_engine/audio_master.py` ทุกตอน: 1-Pass `gemini-3.8-flash-tts` (`Puck`, **Pure Script Only ห้ามใส่ style prompt**, ตรวจ `RIFF` WAV) → `verify_audio_qc` (`score ≥ 9/10`, `leak: false`) → `atempo=1.12` + gentle pitch lock (`±7%` max) + SM7B EQ → `gemini-3-flash-preview` exact alignment → Sidechain `bgm` (`-19.5 dB`) + Foley SFX → 2-Pass EBU R128 `-14 LUFS` → **`verify_audio_qc` ซ้ำบนไฟล์มาสเตอร์และ MP4 สุดท้ายก่อนส่งมอบ!**
 
 ### 3. Hybrid 3-Pillar + Zero Neon + TikTok Safe Zone (`bottom: 410px`)
-- สลับ 3 แกนตลอดคลิป (Real+Callout 35–40% • Paper Cutout Collage 30–35% • Geo Map / Article Highlight / Scale Analogy 30%), ห้ามวางแกนเดิมติดกันเกิน 2 ช็อต, ห้ามซ้ำฟุตเทจ/ภาพ (Zero-Repeat)
-- **Zero Neon / Zero Glow / Zero Glassmorphism** — ใช้กระดาษจริง ปากกาไฮไลต์กึ่งโปร่งแสงหลังตัวอักษร (`isolation: isolate`) และฟิล์มเกรนเบาๆ
-- ใส่ป้ายแหล่งที่มาเล็กๆ (`ที่มา: ...`) ในช็อตตัวเลขสำคัญ
-- ล็อก `#karaoke-wrap` ที่ **`bottom: 410px`** (ห้ามต่ำกว่า `380px`), การ์ดเนื้อหาอยู่เหนือ `y <= 1360px` และเว้นขอบขวา `≥ 150px` พ้นปุ่ม TikTok
+- สลับ 3 แกนตลอดคลิป, Zero-Repeat, ตรวจทุกไฟล์ภาพ/วิดีโอด้วย Contact Sheet (`view_file`) ก่อนเรนเดอร์เสมอ
+- **Zero Neon / Zero Glow / Zero Glassmorphism** + ป้ายแหล่งที่มา (`ที่มา: ...`) + `#karaoke-wrap` ที่ **`bottom: 410px`**
 
 ### 4. QA, Render, Multi-Platform & ส่งมอบ
-1. รัน `python3 v9_engine/qa_checker.py --pre <project_dir>` → ต้องผ่าน `ok: true` และ `lint_errors: 0`
-2. สร้าง **A/B Cover (`hook_cover_lab.py`)** + พรีวิว **Contact Sheet (`hyperframes snapshot --at ...`)** ตรวจด้วย `view_file` ก่อนเรนเดอร์ 30fps
-3. เรนเดอร์ด้วย `v9_engine/render_safe.py` → ตรวจซ้ำด้วย `qa_checker.py --post <final.mp4>` (`decode_errors: 0`, `-14 LUFS`, `attached_pic=1`, `< 45 MB`)
-4. อัปเดตสถิติลง `episode_tracker.py` และสร้าง **5-Slide Carousel (`carousel_gen.py`)** เมื่อผู้ใช้ต้องการหรือทำชุดลงหลายแพลตฟอร์ม
-5. ส่ง **MP4 + Cover + กล่อง 1-Tap Copy (Title + 5 Hashtags) + เตือนติดป้ายเนื้อหา AI** เข้า Telegram (`< /dev/null`) และอัปโหลดขึ้น Google Drive (`1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`)
+1. `qa_checker.py --pre` → `ok: true`, `lint_errors: 0`
+2. A/B Cover (`hook_cover_lab.py`) + 12-scene Contact Sheet ตรวจด้วย `view_file` ก่อนเรนเดอร์
+3. เรนเดอร์ด้วย `render_safe.py` (แบ่งรันทีละ 2 chunks เพื่อไม่ติด timeout 10 นาที) → `qa_checker.py --post` + **`verify_audio_qc(final_mp4)`**
+4. บันทึกลง `episode_tracker.py` + สร้าง 5-Slide Carousel (`carousel_gen.py`)
+5. ส่ง **MP4 + ปก + กล่อง Copy (Title + 5 Hashtags) + เตือนติดป้าย AI** เข้า Telegram (`< /dev/null`) และอัปโหลดขึ้น Google Drive (`1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`)
