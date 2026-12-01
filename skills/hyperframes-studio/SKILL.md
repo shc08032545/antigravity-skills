@@ -1,17 +1,22 @@
 ---
 name: hyperframes-studio
-description: 'สร้างวิดีโอสารคดีสืบสวน/เล่าเรื่อง v9.0 Pro Engine (Adaptive Storytelling + ตอนจบคำถามปลายเปิดชวนคอมเมนต์ + Hybrid 3 แกน + ครบ 6 ระบบสตูดิโอใน v9_engine/: Broadcast Audio Mastering -14 LUFS/Sidechain Auto-Ducking + คลัง SFX/BGM 4 มู้ด + Real Thailand Geo/Satellite Map + Editorial Article Highlight ไร้ Neon + 16mm Film Grain + Brand Identity Kit & Source Badge + Modular Component Engine 7 Templates + Auto-QA Gate + A/B Cover 3:4 Safe Zone + 5-Slide Carousel + Episode Analytics Tracker) • ล็อกเสียงหลักประจำช่อง เสียง 2 Google AI Studio Gemini 2.5 Flash TTS (gemini-2.5-flash-preview-tts • เสียง Puck 1-Pass ดิบคลีน ไม่ผ่าน rubberband • ซิงก์ซับระดับเสี้ยววินาทีด้วย faster-whisper • Verbatim Audio QC 10/10) + ซับ Karaoke TikTok Safe Zone (bottom: 410px) ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, หรือขอสร้างสารคดีเล่าเรื่อง'
+description: 'สร้างวิดีโอสารคดีสืบสวน/เล่าเรื่อง v9.0 Pro Engine (Adaptive Storytelling + ตอนจบคำถามปลายเปิดชวนคอมเมนต์ + Hybrid 3 แกน + ครบ 6 ระบบสตูดิโอใน v9_engine/: Broadcast Audio Mastering -14 LUFS/Sidechain Auto-Ducking + คลัง SFX/BGM 4 มู้ด + Real Thailand Geo/Satellite Map + Editorial Article Highlight ไร้ Neon + 16mm Film Grain + Brand Identity Kit & Source Badge + Modular Component Engine 7 Templates + Auto-QA Gate + A/B Cover 3:4 Safe Zone + 5-Slide Carousel + Episode Analytics Tracker) • ล็อกเสียงหลักประจำช่อง Google AI Studio SDK google-genai (gemini-3.8-flash-tts • api_version=v1beta • temperature=1 • เสียง Puck • ## Transcript: ดิบคลีน 1-Pass tempo=1.0 ไม่ผ่าน rubberband • ซิงก์ซับระดับเสี้ยววินาทีด้วย faster-whisper • Verbatim Audio QC 10/10) + ซับ Karaoke TikTok Safe Zone (bottom: 410px) ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, หรือขอสร้างสารคดีเล่าเรื่อง'
 ---
 # HyperFrames Studio — Pro Documentary Engine (v9.0 Standard)
 
-เวิร์กโฟลว์ระดับสตูดิโอ **Vox / Johnny Harris / Fern / MagnatesMedia / The Standard** สำหรับสร้างวิดีโอสารคดีสืบสวนและเรื่องลับไทย 9:16 / 16:9 **ความยาวกระชับ 1:00–1:35 นาที (`60–95 วินาที`, ห้ามเกิน `118 วินาที`)** ด้วย `heygen-com/hyperframes` + **HyperFrames v9.0 Pro Engine (`/home/antigravity/shc08032545/hyperframes-studio/v9_engine/`)** + เสียงพากย์ไทย 1-Pass **🔒 ล็อกเสียงหลักประจำช่อง (เสียง 2): Google AI Studio `gemini-2.5-flash-preview-tts` (`Puck` ดิบคลีน ไม่ผ่าน `rubberband`!) + จับเวลาซับระดับเสี้ยววินาทีด้วย `faster-whisper` (`word_timestamps=True`) + Verbatim Audio QC ≥ 9/10 + Broadcast Mastering `-14 LUFS`**
+เวิร์กโฟลว์ระดับสตูดิโอ **Vox / Johnny Harris / Fern / MagnatesMedia / The Standard** สำหรับสร้างวิดีโอสารคดีสืบสวนและเรื่องลับไทย 9:16 / 16:9 **ความยาวกระชับ 1:00–1:35 นาที (`60–95 วินาที`, ห้ามเกิน `118 วินาที`)** ด้วย `heygen-com/hyperframes` + **HyperFrames v9.0 Pro Engine (`/home/antigravity/shc08032545/hyperframes-studio/v9_engine/`)** + เสียงพากย์ไทย 1-Pass **🔒 ล็อกเสียงหลักประจำช่องถาวร (โค้ด Google AI Studio): `google-genai` SDK (`api_version="v1beta"`) • `gemini-3.8-flash-tts` • เสียง `Puck` • `temperature=1` • รูปแบบ `## Transcript:\n...` ดิบคลีน (`tempo=1.0`, ไม่ผ่าน `rubberband`!) + ซิงก์ซับระดับเสี้ยววินาทีด้วย `faster-whisper` (`spoken_lines` + `condition_on_previous_text=False`) + Verbatim Audio QC 10/10 + Broadcast Mastering `-14 LUFS`**
 
 ## โครงสร้าง v9.0 Pro Engine (`/home/antigravity/shc08032545/hyperframes-studio/v9_engine/`)
 1. **`build_sound_library.py` & `assets/sfx/` + `assets/bgm/`:** คลัง Foley SFX จริง (Mixkit + Studio Foley: `camera_shutter`, `paper_tear`, `stamp_hit`, `type_tick`, `tape_rip`, `marker_swipe`, `sub_boom`, `riser`, `whoosh_soft`, `brand_intro`) และ BGM 4 มู้ด 48kHz Stereo (`mystery`, `bartalk`, `tension`, `reveal`)
 2. **`audio_master.py`:** ระบบมาสเตอร์เสียงระดับออกอากาศ + ซิงก์ซับ `faster-whisper` + ด่านบังคับ **Verbatim Audio QC Gate (`verify_audio_qc`)**:
-   - **🔒 ล็อกเสียงหลักประจำช่องถาวร (เสียง 2):** `gemini-2.5-flash-preview-tts` เสียง **`Puck`** 1-Pass (ตัวเดียวกับ EP.01–EP.11 ที่คมชัดที่สุด • สำรอง `gemini-3.8-flash-tts` เฉพาะตอนติด 429 โดยห้ามส่ง style prompt เข้า 3.8 เด็ดขาด!)
-   - **🚫 ห้ามใช้ `rubberband` บิด Pitch เด็ดขาด!** (ทำให้วรรณยุกต์ไทยเพี้ยน/ขุ่น) — ใช้เฉพาะ `atempo=1.08–1.12` + `highpass=f=70` + presence เบาๆ + gentle compressor/limiter เพื่อให้เนื้อเสียง `Puck` คมชัดเป็นธรรมชาติ 100% (`drift ≤ 14.0 Hz`)
-   - **⚡ ซิงก์ซับแม่นยำระดับเสี้ยววินาที (`align_subtitles_whisper`):** ใช้ `faster-whisper` (`small`, `language="th"`, `word_timestamps=True`) จับเวลาคำพูดจริงจากคลื่นเสียงแล้ว map เข้ากับซับ Karaoke ทุกบรรทัด — **ห้ามให้ LLM เดาเวลาซับเองเด็ดขาด!**
+   - **🔒 ล็อกเสียงหลักประจำช่องถาวร (ตามโค้ด Google AI Studio เป๊ะ):**
+     - SDK: `google-genai` (`genai.Client(api_key=..., http_options=types.HttpOptions(api_version="v1beta"))`)
+     - Model: **`gemini-3.8-flash-tts`** (สำรองตอนติด 429: `gemini-3.8-flash-lite-tts`)
+     - Voice: **`Puck`** (`prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Puck")`)
+     - Config: `temperature=1`, `response_modalities=["audio"]`, สตรีมผ่าน `client.models.generate_content_stream(...)` + เติม RIFF WAV header อัตโนมัติตาม `mime_type`
+     - Prompt format: **`## Transcript:\n<บทพากย์ไทยล้วน 100% ห้ามมีตัวเลขอารบิกและห้ามแทรกคำสั่งสไตล์พูดเด็ดขาด!>`**
+   - **🚫 ห้ามใช้ `rubberband` บิด Pitch และห้ามเร่ง `atempo` เปลี่ยนเนื้อเสียง!** ใช้ `tempo=1.0` คงเนื้อเสียงและจังหวะจริงเหมือน Google AI Studio Playground 100% (ตัดเงียบหัวไฟล์ + `highpass=f=70` + `alimiter=limit=0.95` เท่านั้น)
+   - **⚡ ซิงก์ซับแม่นยำระดับเสี้ยววินาที (`align_subtitles_whisper`):** ใช้ `faster-whisper` (`small`, `language="th"`, `word_timestamps=True`, `beam_size=5`, `temperature=0.0`, `condition_on_previous_text=False`) ส่ง 16kHz float32 numpy array (เลี่ยง PyAV v19) และส่ง `spoken_lines` คู่กับ `KARAOKE_TEXTS` เพื่อจับเวลาซับครบทุกบรรทัดแบบไม่หลุดแม้แต่วินาทีเดียว — **ห้ามให้ LLM เดาเวลาซับเองเด็ดขาด!**
    - **Auto-Ducking BGM (`-20.0 dB` + `sidechaincompress`)** + **Foley SFX (`-10` ถึง `-12.5 dB`)** + **2-Pass EBU R128 (`-14 LUFS`, `-1.0 dBTP`)**
    - **🚨 Mandatory Verbatim Audio QC Gate (`verify_audio_qc`):** บังคับถอดเสียงจริงด้วย `gemini-3-flash-preview` ทั้งหลังเจนเสียงดิบ, หลังมาสเตอร์, และ **บนไฟล์ MP4 ตัวสุดท้ายก่อนส่งเข้า Telegram ทุกครั้ง!** ต้องผ่าน `prompt_leak_detected: false`, `starts_with_expected_opening: true`, `intelligibility_score >= 9/10`, และ `issues: []`!
 3. **`geo_map.py`:** แผนที่ประเทศไทย/ภูมิภาคของจริงแบบ **ไร้ลายน้ำ 100%** (Esri World Dark Gray Base / Esri World Imagery Satellite / Esri Physical / OSM) พร้อมคำนวณพิกัด `(lat, lon) → (px, py)` ตรงจุดเป๊ะ (บันทึกภาพดาวเทียมเป็น JPEG `< 500 KB`)
@@ -25,7 +30,8 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 ## สภาพแวดล้อมและปลายทาง
 - **Workspace:** `/home/antigravity/shc08032545/hyperframes-studio`
 - **FFmpeg & FFprobe:** `/home/antigravity/.local/bin/ffmpeg` (ตั้ง `PATH="$HOME/.local/bin:$PATH"` ก่อนรัน `hyperframes`)
-- **API Keys (ห้าม print/echo เด็ดขาด!):** `GOOGLE_API_KEY` ใน `/home/antigravity/TradingAgents/.env`
+- **Python Dependencies:** `google-genai`, `faster-whisper`, `scipy`, `numpy`, `Pillow`
+- **API Keys (ห้าม print/echo เด็ดขาด!):** `GEMINI_API_KEY` / `GOOGLE_API_KEY` ใน `~/.env` หรือ `/home/antigravity/TradingAgents/.env`
 - **Google Drive Folder:** `hyperframes-studio` (`ID: 1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`)
 
 ---
@@ -40,8 +46,8 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 5. **💬 ตอนจบคำถามปลายเปิดชวนคอมเมนต์ (บังคับทุกตอน!):** ปิดท้ายด้วยคำถามปลายเปิดคมๆ ผูกตรงกับปมของเรื่อง
 6. **ภาษาไทยล้วน 100% + เลขอารบิกบนจอ (`0–9`) + คำอ่านไทย 100% ในบทส่ง TTS**
 
-### 2. Strict Audio Lock (เสียง 2: Gemini 2.5 Puck คลีน) & `faster-whisper` Exact Sync
-- ใช้ `v9_engine/audio_master.py` ทุกตอน: 1-Pass `gemini-2.5-flash-preview-tts` (`Puck` ดิบคลีน ไม่ใช้ `rubberband`!) → `verify_audio_qc` (`score ≥ 9/10`, `leak: false`) → `atempo=1.10` + clean broadcast polish → **`align_subtitles_whisper` (`faster-whisper` word timestamps)** → Sidechain `bgm` (`-20.0 dB`) + Foley SFX → 2-Pass EBU R128 `-14 LUFS` → **`verify_audio_qc` ซ้ำบนไฟล์มาสเตอร์และ MP4 สุดท้ายก่อนส่งมอบ!**
+### 2. Strict Audio Lock (`google-genai` • `gemini-3.8-flash-tts` • `Puck` ดิบคลีน) & `faster-whisper` Exact Sync
+- ใช้ `v9_engine/audio_master.py` ทุกตอน: 1-Pass `google-genai` SDK (`v1beta`, `gemini-3.8-flash-tts`, `Puck`, `temperature=1`, `## Transcript:\n...`, NO `rubberband`, `tempo=1.0`) → `verify_audio_qc` (`score ≥ 9/10`, `leak: false`) → **`align_subtitles_whisper(..., spoken_lines=SPOKEN_LINES)`** → Sidechain `bgm` (`-20.0 dB`) + Foley SFX → 2-Pass EBU R128 `-14 LUFS` → **`verify_audio_qc` ซ้ำบนไฟล์มาสเตอร์และ MP4 สุดท้ายก่อนส่งมอบ!**
 
 ### 3. Hybrid 3-Pillar + Zero Neon + TikTok Safe Zone (`bottom: 410px`)
 - สลับ 3 แกนตลอดคลิป, Zero-Repeat, ตรวจทุกไฟล์ภาพ/วิดีโอด้วย Contact Sheet (`view_file`) ก่อนเรนเดอร์เสมอ
