@@ -1,10 +1,23 @@
 ---
 name: hyperframes-studio
-description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v11.2 Apex Motion Collage + 3D Parallax Engine พร้อมกฎเหล็กการทำคลิป 4 ขั้นตอนบังคับ (/plan → /teamwork Multi-Agent คู่ขนาน → /create เรนเดอร์+ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags → /compact อัปเดต PHash v2.0 & Episode Tracker) ผสานลายเซ็นไวรัล EP.03 (Polaroid แปะเทป + แฟ้มข่าว .dossier ไฮไลต์เหลือง + .boil + filmBurn / impactStrobe / camShake / Zoom Whip + rollCounter + ซับเด้ง bottom:355px) เข้ากับ 6 ระบบ v11_engine/ + ล็อกเสียง google-genai SDK gemini-3.8-flash-tts Puck v1beta temp=1 tempo=1.0 + Verbatim Audio QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
+description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดเตาเผา/บ่อบาดาลขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork Multi-Agent คู่ขนาน → /create เรนเดอร์+ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags → /compact อัปเดต PHash v2.0 & Episode Tracker) + ล็อกเสียง google-genai SDK gemini-3.8-flash-tts Puck v1beta temp=1 tempo=1.0 + Verbatim Audio QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
 ---
-# HyperFrames Studio — v11.2 Apex Motion Collage + 3D Parallax Engine (Locked Rules)
+# HyperFrames Studio — v12.0 True Cartography + Animated SVG Cutaways + Real Video B-Roll + 2.5D Depth-Mask (Locked Rules)
 
-กฎเหล็กถาวรสำหรับการผลิตวิดีโอสารคดีสืบสวน/ข่าวร้อน 9:16 (30fps) ระดับสตูดิโอ **Vox / Johnny Harris / MagnatesMedia / The Standard** ที่ผสาน **ลายเซ็นไวรัล EP.03 & EP.05** เข้ากับ **6 โมดูลอัปเกรดใน `/home/antigravity/shc08032545/hyperframes-studio/v11_engine/`** (ไฟล์กฎฉบับเต็มอยู่ที่ `/home/antigravity/shc08032545/hyperframes-studio/VIDEO_PRODUCTION_RULES.md`)
+กฎเหล็กถาวรสำหรับการผลิตวิดีโอสารคดีสืบสวน/ข่าวร้อน/ประวัติศาสตร์ 9:16 (30fps) ระดับสตูดิโอ **Vox / Johnny Harris / Kurzgesagt / MagnatesMedia** ที่ผสาน **4 เครื่องยนต์ใหม่ใน `v12_engine/`** เข้ากับ **6 ระบบ `v11_engine/`** และ **ลายเซ็นไวรัล EP.03** (ไฟล์กฎฉบับเต็มอยู่ที่ `references/VIDEO_PRODUCTION_RULES.md` และ `/home/antigravity/shc08032545/hyperframes-studio/VIDEO_PRODUCTION_RULES.md` • GitHub: `shc08032545/hyperframes-studio`)
+
+---
+
+## 🚀 4 เครื่องยนต์ใหม่ใน `v12_engine/` (บังคับใช้ในทุกตอน EP.19+)
+1. **🗺️ True Cartography 77 จังหวัดไทย (`v12_engine/cartography_pro.py` + `v12_engine/data/thailand_provinces.geojson`):**
+   - ขอบเขต **77 จังหวัดไทยจริง (GeoJSON)** ซ้อนภาพดาวเทียม Esri ArcGIS ไร้ลายน้ำ (`World_Imagery` + `World_Dark_Gray_Base` + `World_Transportation`)
+   - แว่นขยายดาวเทียม **10× Satellite Loupe (Z14)** + **รถ/หมุดวิ่งตามเส้นทางจริง (`getPointAtLength`)** + มิเตอร์ระยะทางสด + สเกลบาร์ + เข็มทิศ + กล้อง 3D แพน 3 จังหวะ
+2. **⚙️ Animated SVG Forensic Cutaways (`v12_engine/svg_explainer_engine.py`):**
+   - แผนภาพผ่าตัดกลไกวิศวกรรม/ธรณีวิทยา **ขยับจริง 30fps** (เช่น เตาเผาหมุน `1,200°C` + เปลวไฟ + เกจ์ความร้อนวิ่งสด + ฟองหอดักคลอรีน หรือ บ่อบาดาลลึก `50 ม.` + สายสารพิษซึมลงชั้นหิน + มิเตอร์ความลึก)
+3. **🎥 Real HD Motion Video B-Roll (`v12_engine/video_broll_engine.py`):**
+   - ดึงคลิปวิดีโอเคลื่อนไหว HD จริงจาก Wikimedia Commons Video (ฟรี ไร้ API Key) + รองรับ Pexels/Pixabay API เมื่อตั้งคีย์ แปลงเป็น 9:16 30fps (`-g 15`) + PHash v2.0 `0%` ซ้ำ
+4. **🎬 2.5D Depth-Mask Title (`v12_engine/depth_text_mask.py`):**
+   - ใช้ `Depth-Anything-V2-Small` + OpenCV Guided Filter แยกฉากหน้าอัตโนมัติ ให้พาดหัวยักษ์ซ้อน **หลังวัตถุจริง** (ปล่องควัน, ตึก, ภูเขา)
 
 ---
 
@@ -14,7 +27,7 @@ description: สร้างวิดีโอสารคดีสืบสว�
 - ตรวจ `EPISODE_TRACKER.md` ก่อนทุกครั้ง ห้ามทำหัวข้อซ้ำตอนเก่า
 - ค้นข่าวจริงล่าสุดจากอย่างน้อย 2–3 แหล่งน่าเชื่อถือและเปิดอ่านเนื้อหาจริง (ห้ามเดาตัวเลข)
 - **จำกัด 3 Killer Numbers เท่านั้น** ต่อคลิป
-- วางโครงสร้าง **90–105 วินาที (ห้ามเกิน `118s`)**: `0–3 วิ` Shock Hook (ผ่าน `retention_physics.score_hook_ab()`) → Act 1–2 ปูเรื่อง+แผนที่ 3D → **Mid-Video `0.34s` Beat Drop + Impact Strobe `130px`** จุดหักมุม → Act 4–5 ต้นตอ + สรุป 3 ตัวเลข + **คำถาม 2 ขั้วปิดท้าย**
+- วางโครงสร้าง **90–105 วินาที (ห้ามเกิน `118s`)**: `0–3 วิ` Shock Hook + **2.5D Depth-Mask Title** (ผ่าน `retention_physics.score_hook_ab()`) → Act 1–2 ปูเรื่อง + **แผนที่ GeoJSON 77 จังหวัด + 10× Loupe** → **Mid-Video `0.34s` Beat Drop + Impact Strobe `130px`** + **Animated SVG Cutaway** → Act 4–5 **Real HD Video B-Roll** + ต้นตอ + สรุป 3 ตัวเลข + **คำถาม 2 ขั้วปิดท้าย**
 - แจ้งแผนผลิตและรายชื่อทีม Agent ให้ผู้ใช้ทราบทันทีทาง Telegram
 
 ### 2️⃣ `/teamwork` — จัดหน้าที่ Multi-Agent ทำงานคู่ขนาน (Parallel Execution)
@@ -25,27 +38,29 @@ description: สร้างวิดีโอสารคดีสืบสว�
   - เจนเสียง 1-Pass ด้วย **`google-genai` SDK (`v1beta`) • `gemini-3.8-flash-tts` • `Puck` • `temperature=1` • `## Transcript:\n...` • `tempo=1.0`** (ห้ามใช้ `rubberband`)
   - รัน Forced Alignment (`thai_word_align.py` + **`[ALIGN GUARD]`**) ตัดช็อตเร็ว **`1.8–3.5 วิ/ช็อต`** (`32–40` คัต)
   - มาสเตอร์ **`-14 LUFS`** พร้อม **Beat Drop `0.34 วิ`** + 12 SFX • **Verbatim Audio QC ≥ `9/10`** (`leak: false`) ทั้งเสียงดิบและมาสเตอร์
-- **🖼️ Agent #2 — Visuals, 3D Maps & Parallax Engineer:**
+- **🗺️ Agent #2 — Cartography, Cutaway & B-Roll Engineer:**
   - ตั้งค่า `hyperframes.json` (`0.10.15`, `30fps`, `1080×1920`) และ `package.json`
-  - เก็บฟุตเทจสดใหม่ 30+ ภาพ และตรวจ **PHash Registry v2.0 (`fresh_footage_engine.check_freshness`) ให้ `duplicate_count == 0`** (ห้ามซ้ำข้ามตอนและห้ามซ้ำระหว่าง `stills/` กับ `wikimedia/`)
-  - คัด **10–12 ภาพเด่น 9:16** (ไร้ป้ายข้อความภาษาต่างประเทศกวนตา) แปลงเป็นวิดีโอ **3D Parallax 30fps `1080×1920`** ด้วย `v11_engine/depth_parallax_3d.py` (`Depth-Anything-V2-Small`)
-  - เรนเดอร์ **แผนที่ 3D Full-Bleed 3 ชุด** (`v10_engine/map_3d_engine.py`) ใช้กรอบแนวตั้ง 9:16 ให้หมุดทุกจุดอยู่กลางจอ `26%–74%`
+  - สร้างแผนที่ **True Cartography GeoJSON 77 จังหวัด + 10× Loupe** (`v12_engine/cartography_pro.py`)
+  - สร้าง **Animated SVG Forensic Cutaway** 1–2 ฉาก (`v12_engine/svg_explainer_engine.py`)
+  - ดึง **Real HD Video B-Roll** 3–5 คลิป (`v12_engine/video_broll_engine.py`) + ภาพข่าว/สถานที่จริงสดใหม่ 25+ ภาพ ตรวจ **PHash v2.0 (`duplicate_count == 0`)**
+  - สร้าง **2.5D Depth-Mask Title** (`v12_engine/depth_text_mask.py`) + **3D Parallax 30fps** 8–10 ช็อต (`v11_engine/depth_parallax_3d.py`) ไร้ป้ายต่างประเทศกวนตา
 - **🎬 Lead Producer (Main Agent):**
-  - ประกอบ v11.1 Apex Motion Collage, ตรวจ Contact Sheet 8 เฟรม & ปก A/B ด้วยตาจริง, เรนเดอร์ 30fps, Cinema Color Grading, Final QA และส่งมอบงาน
+  - ประกอบ v12.0 Motion Collage, ตรวจ Contact Sheet 8 เฟรม & ปก A/B ด้วยตาจริง, เรนเดอร์ 30fps, Cinema Color Grading, Final QA และส่งมอบงาน
 
 ### 3️⃣ `/create` — ประกอบงาน เรนเดอร์ ตรวจ QA และส่งมอบครบชุด
 1. **🔥 กฎเหล็ก Motion & FX (ห้ามทำภาพนิ่งลอยๆ เรียบๆ เด็ดขาด!):**
-   - **✂️ Cutout Collage:** แฟ้มข่าว `.dossier` + ไฮไลต์เหลือง `.hl-bar` (`scaleX: 0 -> 1`, ≥ 4 จุด) + โพลาลอยด์แปะเทป `.polaroid` + `.tape` + `.boil` (`0.16s`, ≥ 8 ใบ รวมคู่ซ้าย–ขวา) + แถบสแกน `.xray-bar` (≥ 2 จุด)
-   - **⚡ Dynamic Impact FX:** `filmBurn()` (5–7 ครั้ง) + `impactStrobe()` พาดหัวยักษ์ `130px` 2 ครั้ง (รวมจุด Beat Drop) + `camShake()` + Zoom-Whip Transitions
-   - **🔤 Kinetic Text Motion:** `rollCounter()` 3 จุด + กราฟแท่งเปรียบเทียบ + `.stamp-red` กระแทก + การ์ดสรุป 3 ตัวเลขเด้งทีละใบ + การ์ดถกเถียง 2 ฝ่าย + CTA เต้น + **ซับไทยเด้งคำต่อคำ (`bottom: 355px`, `margin: 0 9px`, ภาษาไทย 100%, ไม่มีแถบ HUD บน)**
-   - **Lint Gate:** ทุก `<img src>` ห้ามซ้ำ + Google Fonts `Noto Sans Thai` + บีบ CSS 1 บรรทัด → **`hyperframes lint: 0 errors, 0 warnings`**
+   - **🗺️ v12.0 Core Visuals:** แผนที่ GeoJSON 77 จังหวัด + 10× Loupe (≥ 1 ฉาก), Animated SVG Cutaway ขยับจริง (≥ 1 ฉาก), Real HD Video B-Roll เคลื่อนไหวจริง (≥ 2 ช็อต), 2.5D Depth-Mask Title (≥ 1 ฉาก)
+   - **✂️ Cutout Collage:** แฟ้มข่าว `.dossier` + ไฮไลต์เหลือง `.hl-bar` (≥ 4 จุด) + โพลาลอยด์แปะเทป `.polaroid` + `.tape` + `.boil` (`0.16s`, ≥ 6 ใบ) + แถบสแกน `.xray-bar` (≥ 2 จุด)
+   - **⚡ Dynamic Impact FX:** `filmBurn()` (5–7 ครั้ง) + `impactStrobe()` พาดหัวยักษ์ `130px` 2 ครั้ง (รวม Beat Drop) + `camShake()` + Zoom-Whip Transitions
+   - **🔤 Kinetic Text Motion:** `rollCounter()` 3 จุด + กราฟแท่งเปรียบเทียบ + `.stamp-red` + การ์ดสรุป 3 ตัวเลข + การ์ดถกเถียง 2 ฝ่าย + CTA เต้น + **ซับไทยเด้งคำต่อคำ (`bottom: 355px`, `margin: 0 9px`, ภาษาไทย 100%, ไม่มีแถบ HUD บน)**
+   - **Lint Gate:** ทุก `<img src>` ห้ามซ้ำ + ตรวจ SVG `<image href=...>` ครบทุกพาธ + ใช้เฉพาะ finite `repeat` (ห้าม `repeat: -1`) + Google Fonts `Noto Sans Thai` → **`hyperframes lint: 0 errors, 0 warnings`**
 2. **👁️ Visual QA Gate (ก่อนเรนเดอร์):**
    - สร้าง Cover A/B + ตรวจกรอบ `3:4 Safe Zone` ด้วย `view_file`
-   - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/ป้ายต่างประเทศก่อนเรนเดอร์
+   - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/รูป Loupe/ป้ายต่างประเทศก่อนเรนเดอร์
 3. **🎞️ Safe Chunk Render & Cinema Grade:**
-   - เรนเดอร์ 30fps **ทีละ 1 Chunk (`22–23 วิ/คำสั่ง`)** ด้วย `-f 30 -w 1 -q standard --low-memory-mode --experimental-fast-capture=false` เพื่อไม่ติด timeout 10 นาที → ต่อไฟล์ + สลับเสียง `master_epXX.wav`
+   - เรนเดอร์ 30fps **ทีละ 1 Chunk (`22–23 วิ/คำสั่ง`)** ด้วย `-f 30 -w 1 -q standard --low-memory-mode --experimental-fast-capture=false` → ต่อไฟล์ + สลับเสียง `master_epXX.wav`
    - `cinema_color_grade.grade_final_master(..., preset="investigative_dark"|"breaking_news"|"historical_sepia"|"natural_doc", cover_jpg=cover_A)` → บีบ **`< 45 MB`** + ฝังปก A (`attached_pic=1`)
-   - ผ่าน **`qa_checker.qa_post_render()` (`ok: true`, `decode_errors: 0`)** + **Final MP4 Verbatim Audio QC ≥ `9/10`** + แตกภาพ 3 เฟรมจาก MP4 ตัวจริงตรวจด้วย `view_file`
+   - ผ่าน **`qa_checker.qa_post_render()` (`ok: true`, `decode_errors: 0`)** + **Final MP4 Verbatim Audio QC ≥ `9/10`** + แตกภาพ 3 เฟรมตรวจด้วย `view_file`
 4. **📦 กฎเหล็กการส่งมอบ (Mandatory Delivery Format):**
    - อัปโหลด MP4 + ปก A ขึ้น **Google Drive** (`gdrive mutate upload --parent 1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`) + สร้าง URL Artifacts
    - **ส่งไฟล์วิดีโอ MP4 ขึ้นแชท Telegram โดยตรงด้วย `--video <final_mp4>` ทุกตอน!**
