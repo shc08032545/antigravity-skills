@@ -1,6 +1,6 @@
 ---
 name: hyperframes-studio
-description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดเตาเผา/บ่อบาดาลขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork Multi-Agent คู่ขนาน → /create เรนเดอร์+ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags → /compact อัปเดต PHash v2.0 & Episode Tracker) + ล็อกเสียง google-genai SDK gemini-3.8-flash-tts Puck v1beta temp=1 tempo=1.0 + Verbatim Audio QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
+description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดเตาเผา/บ่อบาดาลขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) จบด้วยคำถามปลายเปิดอย่างเดียว (ห้ามพูด/ขึ้นป้าย "คอมเมนต์มาเลยครับ") + ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
 ---
 # HyperFrames Studio — v12.0 True Cartography + Animated SVG Cutaways + Real Video B-Roll + 2.5D Depth-Mask (Locked Rules)
 
@@ -13,11 +13,11 @@ description: สร้างวิดีโอสารคดีสืบสว�
    - ขอบเขต **77 จังหวัดไทยจริง (GeoJSON)** ซ้อนภาพดาวเทียม Esri ArcGIS ไร้ลายน้ำ (`World_Imagery` + `World_Dark_Gray_Base` + `World_Transportation`)
    - แว่นขยายดาวเทียม **10× Satellite Loupe (Z14)** + **รถ/หมุดวิ่งตามเส้นทางจริง (`getPointAtLength`)** + มิเตอร์ระยะทางสด + สเกลบาร์ + เข็มทิศ + กล้อง 3D แพน 3 จังหวะ
 2. **⚙️ Animated SVG Forensic Cutaways (`v12_engine/svg_explainer_engine.py`):**
-   - แผนภาพผ่าตัดกลไกวิศวกรรม/ธรณีวิทยา **ขยับจริง 30fps** (เช่น เตาเผาหมุน `1,200°C` + เปลวไฟ + เกจ์ความร้อนวิ่งสด + ฟองหอดักคลอรีน หรือ บ่อบาดาลลึก `50 ม.` + สายสารพิษซึมลงชั้นหิน + มิเตอร์ความลึก)
+   - แผนภาพผ่าตัดกลไกวิศวกรรม/ธรณีวิทยา **ขยับจริง 30fps** (เช่น เตาเผาหมุน `1,200°C`, บ่อบาดาลลึก `50 ม.`, หลุมฝังกากกลางไร่ข้าวโพด)
 3. **🎥 Real HD Motion Video B-Roll (`v12_engine/video_broll_engine.py`):**
-   - ดึงคลิปวิดีโอเคลื่อนไหว HD จริงจาก Wikimedia Commons Video (ฟรี ไร้ API Key) + รองรับ Pexels/Pixabay API เมื่อตั้งคีย์ แปลงเป็น 9:16 30fps (`-g 15`) + PHash v2.0 `0%` ซ้ำ
+   - ดึงคลิปวิดีโอเคลื่อนไหว HD จริงจาก Wikimedia Commons Video (ฟรี ไร้ API Key) + รองรับ Pexels/Pixabay API แปลงเป็น 9:16 30fps (`-g 15`) + PHash v2.0 `0%` ซ้ำ (รวมคลิปพื้นหลังทั้งหมดเป็น 1 แทร็ก `bg_master.mp4` ก่อนเรนเดอร์เพื่อ encode เร็วขึ้น 12×!)
 4. **🎬 2.5D Depth-Mask Title (`v12_engine/depth_text_mask.py`):**
-   - ใช้ `Depth-Anything-V2-Small` + OpenCV Guided Filter แยกฉากหน้าอัตโนมัติ ให้พาดหัวยักษ์ซ้อน **หลังวัตถุจริง** (ปล่องควัน, ตึก, ภูเขา)
+   - ใช้ `Depth-Anything-V2-Small` + OpenCV Guided Filter แยกฉากหน้าอัตโนมัติ ให้พาดหัวยักษ์ซ้อน **หลังวัตถุจริง** (ปล่องควัน, ตึก, คน, ภูเขา)
 
 ---
 
@@ -27,7 +27,11 @@ description: สร้างวิดีโอสารคดีสืบสว�
 - ตรวจ `EPISODE_TRACKER.md` ก่อนทุกครั้ง ห้ามทำหัวข้อซ้ำตอนเก่า
 - ค้นข่าวจริงล่าสุดจากอย่างน้อย 2–3 แหล่งน่าเชื่อถือและเปิดอ่านเนื้อหาจริง (ห้ามเดาตัวเลข)
 - **จำกัด 3 Killer Numbers เท่านั้น** ต่อคลิป
-- วางโครงสร้าง **90–105 วินาที (ห้ามเกิน `118s`)**: `0–3 วิ` Shock Hook + **2.5D Depth-Mask Title** (ผ่าน `retention_physics.score_hook_ab()`) → Act 1–2 ปูเรื่อง + **แผนที่ GeoJSON 77 จังหวัด + 10× Loupe** → **Mid-Video `0.34s` Beat Drop + Impact Strobe `130px`** + **Animated SVG Cutaway** → Act 4–5 **Real HD Video B-Roll** + ต้นตอ + สรุป 3 ตัวเลข + **คำถาม 2 ขั้วปิดท้าย**
+- วางโครงสร้าง **90–105 วินาที (ห้ามเกิน `118s`)**: `0–3 วิ` Shock Hook + **2.5D Depth-Mask Title** (ผ่าน `retention_physics.score_hook_ab()`) → Act 1–2 ปูเรื่อง + **แผนที่ GeoJSON 77 จังหวัด + 10× Loupe** → **Mid-Video `0.34s` Beat Drop + Impact Strobe `130px`** + **Animated SVG Cutaway** → Act 4–5 **Real HD Video B-Roll** + ต้นตอ + สรุป 3 ตัวเลข + **คำถามปลายเปิดชวนคิดอย่างเดียว**
+- **🔒 กฎเหล็กตอนจบ (Pure Open-Ended Question Only — ล็อกถาวร!):**
+  - จบคลิปด้วย **คำถามปลายเปิดคมๆ 1 ประโยคอย่างเดียว** ทิ้งให้คนดูคิดต่อเองแบบ Vox / Johnny Harris
+  - **ห้ามพูดหรือขึ้นป้าย `"คอมเมนต์มาเลยครับ"`, `"คอมเมนต์มาคุยกัน"`, `"พิมพ์ใต้คลิป"`, `"กดไลก์กดติดตาม"` เด็ดขาด!**
+  - ตรวจผ่าน `v10_engine/retention_physics.py` (`has_open_question_ending == True` และ `has_banned_outro_cta == False`)
 - แจ้งแผนผลิตและรายชื่อทีม Agent ให้ผู้ใช้ทราบทันทีทาง Telegram
 
 ### 2️⃣ `/teamwork` — จัดหน้าที่ Multi-Agent ทำงานคู่ขนาน (Parallel Execution)
@@ -35,6 +39,7 @@ description: สร้างวิดีโอสารคดีสืบสว�
 - **🎙️ Agent #1 — Audio & Script Engineer:**
   - เขียนบทพากย์ **19 บรรทัด** (`~1,120–1,200` ตัวอักษรไทย เพื่อคุมความยาว **`88–104 วิ`**)
   - **Strict Audio Lock:** `SPOKEN_LINES` ต้องเป็นไทยล้วน 100% **ห้ามใส่เลขอารบิก / อักษรย่ออังกฤษ / เครื่องหมาย `ฯ`** (สะกดคำอ่านเต็ม เช่น `จีพีเอส`, `อาร์โอ`, `สองเท่าครึ่ง`)
+  - **Pure Open-Ended Outro Lock:** บรรทัดสุดท้ายต้องเป็น **คำถามปลายเปิดอย่างเดียว** ห้ามพูด `"คอมเมนต์มาเลยครับ"` หรือคำชวนกดไลก์/กดติดตามเด็ดขาด!
   - เจนเสียง 1-Pass ด้วย **`google-genai` SDK (`v1beta`) • `gemini-3.8-flash-tts` • `Puck` • `temperature=1` • `## Transcript:\n...` • `tempo=1.0`** (ห้ามใช้ `rubberband`)
   - รัน Forced Alignment (`thai_word_align.py` + **`[ALIGN GUARD]`**) ตัดช็อตเร็ว **`1.8–3.5 วิ/ช็อต`** (`32–40` คัต)
   - มาสเตอร์ **`-14 LUFS`** พร้อม **Beat Drop `0.34 วิ`** + 12 SFX • **Verbatim Audio QC ≥ `9/10`** (`leak: false`) ทั้งเสียงดิบและมาสเตอร์
@@ -52,8 +57,8 @@ description: สร้างวิดีโอสารคดีสืบสว�
    - **🗺️ v12.0 Core Visuals:** แผนที่ GeoJSON 77 จังหวัด + 10× Loupe (≥ 1 ฉาก), Animated SVG Cutaway ขยับจริง (≥ 1 ฉาก), Real HD Video B-Roll เคลื่อนไหวจริง (≥ 2 ช็อต), 2.5D Depth-Mask Title (≥ 1 ฉาก)
    - **✂️ Cutout Collage:** แฟ้มข่าว `.dossier` + ไฮไลต์เหลือง `.hl-bar` (≥ 4 จุด) + โพลาลอยด์แปะเทป `.polaroid` + `.tape` + `.boil` (`0.16s`, ≥ 6 ใบ) + แถบสแกน `.xray-bar` (≥ 2 จุด)
    - **⚡ Dynamic Impact FX:** `filmBurn()` (5–7 ครั้ง) + `impactStrobe()` พาดหัวยักษ์ `130px` 2 ครั้ง (รวม Beat Drop) + `camShake()` + Zoom-Whip Transitions
-   - **🔤 Kinetic Text Motion:** `rollCounter()` 3 จุด + กราฟแท่งเปรียบเทียบ + `.stamp-red` + การ์ดสรุป 3 ตัวเลข + การ์ดถกเถียง 2 ฝ่าย + CTA เต้น + **ซับไทยเด้งคำต่อคำ (`bottom: 355px`, `margin: 0 9px`, ภาษาไทย 100%, ไม่มีแถบ HUD บน)**
-   - **Lint Gate:** ทุก `<img src>` ห้ามซ้ำ + ตรวจ SVG `<image href=...>` ครบทุกพาธ + ใช้เฉพาะ finite `repeat` (ห้าม `repeat: -1`) + Google Fonts `Noto Sans Thai` → **`hyperframes lint: 0 errors, 0 warnings`**
+   - **🔤 Kinetic Text Motion:** `rollCounter()` 3 จุด + กราฟแท่งเปรียบเทียบ + `.stamp-red` + การ์ดสรุป 3 ตัวเลข + **ฉากจบการ์ด 2 มุมมอง + แถบคำถามปลายเปิด (ห้ามใส่ปุ่ม CTA "คอมเมนต์มาเลย!" เด็ดขาด!)** + **ซับไทยเด้งคำต่อคำ (`bottom: 355px`, `margin: 0 9px`, ภาษาไทย 100%, ไม่มีแถบ HUD บน)**
+   - **Lint & Performance Gate:** รวม `<video>` พื้นหลังทั้งหมดเป็น 1 แทร็ก (`bg_master.mp4`) + ใช้ `visibility: hidden` + `autoAlpha` เพื่อเรนเดอร์เร็ว 12× • ทุก `<img src>` ห้ามซ้ำ + ตรวจ SVG `<image href=...>` + ใช้เฉพาะ finite `repeat` + Google Fonts `Noto Sans Thai` → **`hyperframes lint: 0 errors, 0 warnings`**
 2. **👁️ Visual QA Gate (ก่อนเรนเดอร์):**
    - สร้าง Cover A/B + ตรวจกรอบ `3:4 Safe Zone` ด้วย `view_file`
    - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/รูป Loupe/ป้ายต่างประเทศก่อนเรนเดอร์
@@ -69,6 +74,6 @@ description: สร้างวิดีโอสารคดีสืบสว�
 
 ### 4️⃣ `/compact` — ปิดจ็อบ อัปเดตฐานข้อมูล และเคลียร์ความจำ
 - รัน `fresh_footage_engine.rebuild_registry_v2()` อัปเดต **PHash Registry v2.0**
-- อัปเดต [EPISODE_TRACKER.md](/home/antigravity/shc08032545/hyperframes-studio/EPISODE_TRACKER.md)
+- อัปเดต [EPISODE_TRACKER.md](/home/antigravity/shc08032545/hyperframes-studio/EPISODE_TRACKER.md) + Push GitHub `shc08032545/hyperframes-studio`
 - สรุปรายงานแบบกระชับ (ตัวเลข QA + ลิงก์ไฟล์หลัก) เพื่อประหยัดบริบท
 - เปิด **Telegram Direct Relay** รอคำสั่งถัดไป (2 รอบ × 10 นาที หยุดอัตโนมัติเมื่อครบ 20 นาทีไม่มีข้อความ)
