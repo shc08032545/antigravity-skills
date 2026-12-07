@@ -1,6 +1,6 @@
 ---
 name: hyperframes-studio
-description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) ล็อกตำแหน่งซับ bottom:355px คงที่ทุกเฟรมห้ามกระโดด + จบด้วยคำถามปลายเปิดอย่างเดียว (ห้ามพูด/ขึ้นป้าย "คอมเมนต์มาเลยครับ") + ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
+description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) ล็อกตำแหน่งซับ bottom:355px คงที่ทุกเฟรมห้ามกระโดด + อ้างอิงชื่อสำนักข่าวและป้ายที่มาภาพทุกจุด (.src-credit / แหล่งข่าว:) + จบด้วยคำถามปลายเปิดอย่างเดียว (ห้ามพูด/ขึ้นป้าย "คอมเมนต์มาเลยครับ") + ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
 ---
 # HyperFrames Studio — v12.0 True Cartography + Animated SVG Cutaways + Real Video B-Roll + 2.5D Depth-Mask (Locked Rules)
 
@@ -55,16 +55,19 @@ description: สร้างวิดีโอสารคดีสืบสว�
 ### 3️⃣ `/create` — ประกอบงาน เรนเดอร์ ตรวจ QA และส่งมอบครบชุด
 1. **🔥 กฎเหล็ก Motion & FX (ห้ามทำภาพนิ่งลอยๆ เรียบๆ เด็ดขาด!):**
    - **🗺️ v12.0 Core Visuals:** แผนที่ GeoJSON 77 จังหวัด + 10× Loupe (≥ 1 ฉาก), Animated SVG Cutaway ขยับจริง (≥ 1 ฉาก), Real HD Video B-Roll เคลื่อนไหวจริง (≥ 2 ช็อต), 2.5D Depth-Mask Title (≥ 1 ฉาก)
-   - **✂️ Cutout Collage:** แฟ้มข่าวกระดาษ `.dossier` + ไฮไลต์เหลือง `.hl-bar` (≥ 4 จุด) + โพลาลอยด์แปะเทป `.polaroid` + `.tape` + `.boil` (`0.16s`, ≥ 6 ใบ) + แถบสแกน `.xray-bar` (≥ 2 จุด)
+   - **✂️ Cutout Collage:** แฟ้มข่าว `.dossier` + ไฮไลต์เหลือง `.hl-bar` (≥ 4 จุด) + โพลาลอยด์แปะเทป `.polaroid` + `.tape` + `.boil` (`0.16s`, ≥ 6 ใบ) + แถบสแกน `.xray-bar` (≥ 2 จุด)
    - **⚡ Dynamic Impact FX:** `filmBurn()` (5–7 ครั้ง) + `impactStrobe()` พาดหัวยักษ์ `130px` 2 ครั้ง (รวม Beat Drop) + `camShake()` + Zoom-Whip Transitions
    - **🔤 Kinetic Text Motion:** `rollCounter()` 3 จุด + กราฟแท่งเปรียบเทียบ + `.stamp-red` + การ์ดสรุป 3 ตัวเลข + **ฉากจบการ์ด 2 มุมมอง + แถบคำถามปลายเปิด (ห้ามใส่ปุ่ม CTA "คอมเมนต์มาเลย!" เด็ดขาด!)**
    - **🔒 กฎเหล็กล็อกตำแหน่ง Subtitle ถาวร (`bottom: 355px` คงที่ 100% ทุกเฟรม — ห้ามกระโดดเด็ดขาด!):**
      - `#sub-wrap` ล็อกถาวรที่ **`bottom: 355px`** (`margin: 0 9px`, ภาษาไทย 100%, ไม่มีแถบ HUD บน) ห้ามเขียน JS เปลี่ยน `subWrap.style.bottom` / `top` ไม่ว่าฉากนั้นจะเป็นแผนที่หรือ SVG Cutaway!
      - ทุกแผนที่ / SVG Cutaway / การ์ดข้อมูลต้องจบสูงกว่า `y <= 1400px` เพื่อให้ซับอยู่ที่เดิมไม่ทับเนื้อหา
-     - **บังคับผ่าน `qa_checker.qa_pre_render()`** (ตรวจล็อก `bottom: 355px` + ห้าม JS เลื่อนซับ) และ **`hyperframes lint: 0 errors, 0 warnings`** (รวม `<video>` เป็น 1 แทร็ก `bg_master.mp4` + `autoAlpha`)
+   - **📰 กฎเหล็กอ้างอิงสำนักข่าว & ป้ายที่มาภาพ (Mandatory Source Attribution — ล็อกถาวรทุกตอน!):**
+     - **ทุกแฟ้มข่าว `.dossier`:** ต้องแสดงชื่อ **สำนักข่าว/หน่วยงานต้นทาง + วันที่จริง** ชัดเจนบนหัวการ์ด (เช่น `📰 แหล่งข่าว: ข่าวสด • 5 ธ.ค. 2569`, `📰 แหล่งข่าว: Thai PBS`, `🏛️ ที่มา: กมธ.การที่ดินฯ / TP Channel`) ห้ามใส่แค่คำกว้างๆ โดยไม่มีชื่อสำนักข่าว!
+     - **ทุกภาพข่าว / คลิปอ้างอิง / สถิติ / ภาพจำลอง:** ต้องติดป้ายเครดิต `.src-credit` ชัดเจน (เช่น `ที่มา: ข่าวสด`, `ข้อมูล: มูลนิธิบูรณะนิเวศ`, `ภาพ: Wikimedia Commons`, `ภาพจำลองประกอบเหตุการณ์`)
+     - **บังคับผ่าน `qa_checker.qa_pre_render()`** (ตรวจล็อก `bottom: 355px` + ห้าม JS เลื่อนซับ + ตรวจป้ายอ้างอิงสำนักข่าว) และ **`hyperframes lint: 0 errors, 0 warnings`** (รวม `<video>` เป็น 1 แทร็ก `bg_master.mp4` + `autoAlpha`)
 2. **👁️ Visual QA Gate (ก่อนเรนเดอร์):**
    - สร้าง Cover A/B + ตรวจกรอบ `3:4 Safe Zone` ด้วย `view_file`
-   - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/รูป Loupe/ป้ายต่างประเทศ/ตำแหน่งซับคงที่ทุกเฟรมก่อนเรนเดอร์
+   - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/รูป Loupe/ป้ายต่างประเทศ/ตำแหน่งซับคงที่/ป้ายอ้างอิงสำนักข่าวทุกเฟรมก่อนเรนเดอร์
 3. **🎞️ Safe Chunk Render & Cinema Grade:**
    - เรนเดอร์ 30fps **ทีละ 1 Chunk (`22–23 วิ/คำสั่ง`)** ด้วย `-f 30 -w 1 -q standard --low-memory-mode --experimental-fast-capture=false` → ต่อไฟล์ + สลับเสียง `master_epXX.wav`
    - `cinema_color_grade.grade_final_master(..., preset="investigative_dark"|"breaking_news"|"historical_sepia"|"natural_doc", cover_jpg=cover_A)` → บีบ **`< 45 MB`** + ฝังปก A (`attached_pic=1`)
