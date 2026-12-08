@@ -1,6 +1,6 @@
 ---
 name: hyperframes-affiliate
-description: ระบบผลิตคลิปขาย Affiliate 30 วินาที (9:16, 30fps MP4 จริงพร้อมลงขายทันที) แยกขาดจากระบบสารคดีหลัก ใช้ตัวละครประจำช่อง 1 คน (CHAR-HOST-01 นนท์) แนบคู่รูปสินค้าจริงเพื่อเจนฉากไลฟ์สไตล์สมจริง + ไดคัตสินค้าจริง + แผนภาพ SVG ชี้จุดเด่น/แว่นขยาย X-Ray + ซับไร้กล่องขอบดำวิ่งทีละคำ (bottom 355px) + เสียง 3.8 Flash TTS Puck (-14 LUFS, Verbatim QC >= 9/10) + ฝังปก Safe Zone 3:4 + ส่ง MP4 ขึ้นแชท Telegram และ Google Drive พร้อม 3 กล่อง Copy ใช้เมื่อผู้ใช้สั่งทำคลิป Affiliate 30 วิ ด้วย HyperFrames, ส่งรูปสินค้าพร้อมขอเรนเดอร์ MP4, หรือขอปรับ/เพิ่มตัวละครประจำช่อง Affiliate
+description: ระบบผลิตคลิปขาย Affiliate 30 วินาที (9:16, 30fps MP4 จริงพร้อมลงขายทันที) แยกขาดจากระบบสารคดีหลัก ใช้ตัวละครประจำช่อง 1 คนที่ผู้ใช้กำหนดเอง (CHAR-HOST-01 ใน characters/host_01/char_sheet_16x9.jpg) แนบคู่รูปสินค้าจริงเพื่อเจนฉากไลฟ์สไตล์สมจริง + ไดคัตสินค้าจริง + แผนภาพ SVG ชี้จุดเด่น/แว่นขยาย X-Ray + ซับไร้กล่องขอบดำวิ่งทีละคำ (bottom 355px) + เสียง 3.8 Flash TTS Puck (-14 LUFS, Verbatim QC >= 9/10) + ฝังปก Safe Zone 3:4 + ส่ง MP4 ขึ้นแชท Telegram และ Google Drive พร้อม 3 กล่อง Copy ใช้เมื่อผู้ใช้สั่งทำคลิป Affiliate 30 วิ ด้วย HyperFrames, ส่งรูปสินค้าพร้อมขอเรนเดอร์ MP4, หรือขอปรับ/เพิ่มตัวละครประจำช่อง Affiliate
 ---
 # HyperFrames Affiliate Studio v1.0 (Dedicated 30s Commercial Engine)
 
@@ -8,14 +8,14 @@ description: ระบบผลิตคลิปขาย Affiliate 30 วิ�
 
 ## 1. ตัวละครประจำช่อง (Character Reference Lock)
 - อ่านค่าจาก `/home/antigravity/shc08032545/hyperframes-affiliate/characters/character_registry.json`
-- ตัวละครหลักค่าเริ่มต้น: **`CHAR-HOST-01` ("นนท์ / Non")** — หนุ่มไทยวัย 27 ปี ลุคคลีนสตรีทมินิมอล เป็นกันเอง เข้ากับเสียง `3.8 Flash TTS Puck`
-- ไฟล์ Reference Sheet: `/home/antigravity/shc08032545/hyperframes-affiliate/characters/host_01_non/char_sheet_16x9.jpg`
+- ตัวละครหลักค่าเริ่มต้น: **`CHAR-HOST-01`** (ตัวละครหนุ่มไทยวัยรุ่นคลีนสตรีทมินิมอลที่ล็อกจากภาพต้นแบบของผู้ใช้ 100% — ชุดเสื้อยืดขาวคลีน กางเกงดำ รองเท้าผ้าใบขาว นาฬิกาเงิน, 7 พาเนลครบ Front/3/4/Side/Back + 3 สีหน้ารีวิวสินค้า)
+- ไฟล์ Reference Sheet: `/home/antigravity/shc08032545/hyperframes-affiliate/characters/host_01/char_sheet_16x9.jpg`
 
 ## 2. ขั้นตอนผลิตอัตโนมัติ (Character + Product Reference → 30s MP4)
 เมื่อผู้ใช้ส่งรูปสินค้าจริง + ชื่อ/จุดเด่นสินค้า:
 1. **Product Integrity & Claim Safety:** ใช้เฉพาะข้อมูลที่ผู้ใช้ให้หรือเห็นชัดจากรูปจริง ห้ามแต่งราคา/ส่วนลด/รีวิว/สรรพคุณเกินจริง
 2. **Generate Character × Real Product Scenes (4–5 ฉาก 9:16):**
-   - เรียก `generate_image(AspectRatio="9:16", ImagePaths=[char_sheet_16x9.jpg, real_product_photo])` สร้างฉากตัวละคร `CHAR-HOST-01` สวมใส่/ถือ/สาธิตสินค้าจริง (Hook / Lifestyle / Close-up Detail / Hero CTA) โดยล็อกหน้าตัวละคร + รูปทรงสีฉลากสินค้าตรงปก 100%
+   - เรียก `generate_image(AspectRatio="9:16", ImagePaths=["/home/antigravity/shc08032545/hyperframes-affiliate/characters/host_01/char_sheet_16x9.jpg", real_product_photo])` สร้างฉากตัวละคร `CHAR-HOST-01` สวมใส่/ถือ/สาธิตสินค้าจริง (Hook / Lifestyle / Close-up Detail / Hero CTA) โดยล็อกหน้าตัวละคร + รูปทรงสีฉลากสินค้าตรงปก 100%
    - ตรวจตาเปล่าทุกภาพด้วย `view_file` ก่อนนำไปใช้
 3. **Real Product Cutouts + Macro Loupes:** ไดคัตสินค้าจริงเป็น PNG โปร่งใส + ครอปจุดเด่นสำหรับแว่นขยาย X-Ray SVG
 4. **Motion Background (`bg_master.mp4`):** ทำ Ken Burns / 3D Parallax จากฉากตัวละครคู่สินค้า + ฉากสตูดิโอ ตัดภาพไวทุก 2.5–3.8 วิ รวมเป็น 1 แทร็ก `1080×1920 30fps -g 15`
