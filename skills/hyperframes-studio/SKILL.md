@@ -1,6 +1,6 @@
 ---
 name: hyperframes-studio
-description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) และเช็กลิสต์ห้ามลืม 7 ข้อ Auto-Blocked ใน qa_checker.qa_pre_render() (จบคำถามปลายเปิดอย่างเดียว, ล็อกซับ bottom:355px, อ้างอิงชื่อสำนักข่าว+.src-credit, ภาษาไทย 100%, ไร้ backdrop-filter/transition, กันป้ายแผนที่ตกขอบ+ซับสมดุล, รวมพื้นหลัง bg_master.mp4 1 แทร็ก) + ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
+description: สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.0 True Cartography (แผนที่ GeoJSON 77 จังหวัดไทย + 10× Satellite Loupe + รถวิ่งตามเส้นทาง) + Animated SVG Forensic Cutaways (ผ่าตัดขยับจริง 30fps) + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) และเช็กลิสต์ห้ามลืม 8 ข้อ Auto-Blocked ใน qa_checker.qa_pre_render() (จบคำถามปลายเปิดอย่างเดียว, ล็อกซับ bottom:355px, ซับไร้กล่อง 100% NO BOX/NO BORDER, อ้างอิงชื่อสำนักข่าว+.src-credit, ภาษาไทย 100%, ไร้ backdrop-filter/transition, กันป้ายแผนที่ตกขอบ+ซับสมดุล, รวมพื้นหลัง bg_master.mp4 1 แทร็ก) + ส่ง MP4 ขึ้นแชท Telegram + กล่อง Copy Title สั้นๆ & 5 Hashtags + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน
 ---
 # HyperFrames Studio — v12.0 True Cartography + Animated SVG Cutaways + Real Video B-Roll + 2.5D Depth-Mask (Locked Rules)
 
@@ -8,7 +8,7 @@ description: สร้างวิดีโอสารคดีสืบสว�
 
 ---
 
-## 🔒 เช็กลิสต์กฎเหล็กห้ามลืม 7 ข้อ (Auto-Blocked by `qa_checker.qa_pre_render()` — ต้องผ่าน `ok: true` ก่อนเรนเดอร์ทุกตอน!)
+## 🔒 เช็กลิสต์กฎเหล็กห้ามลืม 8 ข้อ (Auto-Blocked by `qa_checker.qa_pre_render()` — ต้องผ่าน `ok: true` ก่อนเรนเดอร์ทุกตอน!)
 1. **จบด้วยคำถามปลายเปิดอย่างเดียว:** ห้ามพูดหรือขึ้นป้าย `"คอมเมนต์มาเลยครับ"`, `"พิมพ์ใต้คลิป"`, `"กดไลก์กดติดตาม"` เด็ดขาด (บล็อกอัตโนมัติทั้งใน `retention_physics.py` และ `qa_checker.py`)
 2. **ล็อกซับ `bottom: 355px` คงที่ 100% ทุกเฟรม (ZERO JUMP):** ห้ามเขียน JS `.style.bottom`/`.style.top` เลื่อนซับลงล่าง ทุกแผนที่ GeoJSON และ SVG ผ่าตัดต้องจบสูงกว่า `y <= 1400px`
 3. **อ้างอิงชื่อสำนักข่าวบน `.dossier` + ป้าย `.src-credit` ที่มาภาพทุกจุด:** ต้องระบุชื่อสำนักข่าว/หน่วยงานต้นทาง + วันที่จริงบนหัวแฟ้มข่าว (`📰 แหล่งข่าว: ข่าวสด • 5 ธ.ค. 2569`, `ที่มา: ไทยพีบีเอส`, `ภาพ: วิกิมีเดีย`) ห้ามใส่แค่คำกว้างๆ ลอยๆ
@@ -16,6 +16,7 @@ description: สร้างวิดีโอสารคดีสืบสว�
 5. **ห้ามใช้ CSS ต้องห้าม:** ห้ามมี `backdrop-filter:` และ `transition:` (แม้แต่ `transition: none;`) ใน HTML/CSS — ใช้ GSAP timeline คุมทุกแอนิเมชันเท่านั้น
 6. **ห้ามป้ายแผนที่ตกขอบ + ห้ามซับค้างคำเดียวโดดๆ:** ป้ายหมุดแผนที่ต้องหันเข้ากลางจอและเว้นขอบ `>= 88px` (กันโดนกล้อง 3D ซูมตัดขอบ) และแบ่งซับสมดุล `3–6` คำ/จอ ห้ามตัดทิ้งเศษ `1–2` คำโดดๆ
 7. **บังคับผ่าน `qa_checker.qa_pre_render()` (`ok: true`, `issues: []`) + รวมพื้นหลังเป็น 1 แทร็ก `bg_master.mp4` (`<= 2 <video>`):** ห้ามเรนเดอร์ถ้ายังมี `issues` และห้ามใส่ `<video>` หลายตัวพร้อมกัน (แก้ encode ช้า 12× ชน timeout)
+8. **ซับไตเติลไร้กล่อง 100% (NO BOX / NO BORDER / NO PILL — ล็อกถาวร EP.21+!):** ห้ามใส่พื้นหลังกล่อง (`background`) หรือกรอบ (`border`) รอบซับไตเติลเด็ดขาด — ใช้ตัวอักษรลอยคมๆ ขอบดำหนา (`-webkit-text-stroke` + `text-shadow` เงาดำชัด) สไตล์ลายเซ็นช่องเท่านั้น! (Auto-Blocked ใน `qa_checker.py`)
 
 ---
 
@@ -58,7 +59,7 @@ description: สร้างวิดีโอสารคดีสืบสว�
   - ดึง **Real HD Video B-Roll** 3–5 คลิป (`v12_engine/video_broll_engine.py`) + ตรวจ Contact Strip ด้วย `view_file` + ภาพข่าว/สถานที่จริงสดใหม่ 25+ ภาพ ตรวจ **PHash v2.0 (`duplicate_count == 0`)**
   - สร้าง **2.5D Depth-Mask Title** (`v12_engine/depth_text_mask.py`) + **3D Parallax 30fps** 8–10 ช็อต (`v11_engine/depth_parallax_3d.py`) ไร้ป้ายต่างประเทศกวนตา
 - **🎬 Lead Producer (Main Agent):**
-  - ประกอบ v12.0 Motion Collage, รวมคลิปพื้นหลังเป็น 1 แทร็ก `bg_master.mp4`, **บังคับรัน `qa_checker.qa_pre_render()` ผ่าน `ok: true` (`issues: []`)**, ตรวจ Contact Sheet 8 เฟรม & ปก A/B ด้วยตาจริง, เรนเดอร์ 30fps, Cinema Color Grading, Final QA และส่งมอบงาน
+  - ประกอบ v12.0 Motion Collage, รวมคลิปพื้นหลังเป็น 1 แทร็ก `bg_master.mp4`, **ซับไตเติลไร้กล่องลอยขอบดำหนาที่ `bottom: 355px`**, **บังคับรัน `qa_checker.qa_pre_render()` ผ่าน `ok: true` (`issues: []`) ครบ 8 ข้อ**, ตรวจ Contact Sheet 8 เฟรม & ปก A/B ด้วยตาจริง, เรนเดอร์ 30fps, Cinema Color Grading, Final QA และส่งมอบงาน
 
 ### 3️⃣ `/create` — ประกอบงาน เรนเดอร์ ตรวจ QA และส่งมอบครบชุด
 1. **🔥 กฎเหล็ก Motion & FX (ห้ามทำภาพนิ่งลอยๆ เรียบๆ เด็ดขาด!):**
@@ -66,14 +67,14 @@ description: สร้างวิดีโอสารคดีสืบสว�
    - **✂️ Cutout Collage:** แฟ้มข่าว `.dossier` (ระบุชื่อสำนักข่าว+วันที่จริง) + ไฮไลต์เหลือง `.hl-bar` (≥ 4 จุด) + โพลาลอยด์แปะเทป `.polaroid` + `.tape` + `.boil` (`0.16s`, ≥ 6 ใบ) + ป้ายที่มา `.src-credit` ทุกจุด + แถบสแกน `.xray-bar` (≥ 2 จุด)
    - **⚡ Dynamic Impact FX:** `filmBurn()` (5–7 ครั้ง) + `impactStrobe()` พาดหัวยักษ์ `130px` 2 ครั้ง (รวม Beat Drop) + `camShake()` + Zoom-Whip Transitions
    - **🔤 Kinetic Text Motion:** `rollCounter()` 3 จุด + กราฟแท่งเปรียบเทียบ + `.stamp-red` + การ์ดสรุป 3 ตัวเลข + **ฉากจบการ์ด 2 มุมมอง + แถบคำถามปลายเปิด (ห้ามใส่ปุ่ม CTA "คอมเมนต์มาเลย!" เด็ดขาด!)**
-   - **🛡️ Blocking Pre-Render QA Gate:** ต้องผ่าน **`qa_checker.qa_pre_render()` (`ok: true`, `issues: []`)** + **`hyperframes lint: 0 errors, 0 warnings`** ครบทั้ง 7 ข้อก่อนเรนเดอร์!
+   - **🛡️ Blocking Pre-Render QA Gate (8 ข้อครบ 100%):** ต้องผ่าน **`qa_checker.qa_pre_render()` (`ok: true`, `issues: []`)** + **`hyperframes lint: 0 errors, 0 warnings`** รวมกฎ **ซับไร้กล่อง 100% (NO BOX / NO BORDER)** ก่อนเรนเดอร์!
 2. **👁️ Visual QA Gate (ก่อนเรนเดอร์):**
    - สร้าง Cover A/B + ตรวจกรอบ `3:4 Safe Zone` ด้วย `view_file`
-   - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/รูป Loupe/คำอังกฤษ/ป้ายแผนที่ตกขอบ/ตำแหน่งซับคงที่/ป้ายอ้างอิงสำนักข่าวทุกเฟรมก่อนเรนเดอร์
+   - ถ่าย **Contact Sheet 8 เฟรม** (`hyperframes snapshot --at ... --no-end`) เปิดตรวจด้วย `view_file` เก็บแก้จุดซ้อน/รูป Loupe/คำอังกฤษ/ป้ายแผนที่ตกขอบ/ซับไร้กล่องล็อก `bottom: 355px`/ป้ายอ้างอิงสำนักข่าวทุกเฟรมก่อนเรนเดอร์
 3. **🎞️ Safe Chunk Render & Cinema Grade:**
-   - เรนเดอร์ 30fps **ทีละ 1 Chunk (`22–23 วิ/คำสั่ง`)** ด้วย `-f 30 -w 1 -q standard --low-memory-mode --experimental-fast-capture=false` → ต่อไฟล์ + สลับเสียง `master_epXX.wav`
-   - `cinema_color_grade.grade_final_master(..., preset="investigative_dark"|"breaking_news"|"historical_sepia"|"natural_doc", cover_jpg=cover_A)` → บีบ **`< 45 MB`** + ฝังปก A (`attached_pic=1`)
-   - ผ่าน **`qa_checker.qa_post_render()` (`ok: true`, `decode_errors: 0`)** + **Final MP4 Verbatim Audio QC ≥ `9/10`** + แตกภาพ 3 เฟรมตรวจด้วย `view_file`
+   - หั่น `bg_master.mp4` เป็นช่วงย่อย (`~11.75 วิ`, `352` เฟรม/ช่วง) เรนเดอร์ทีละ 1 Chunk ด้วย `-f 30 -w 1 -q draft --video-frame-format=jpg --low-memory-mode --experimental-fast-capture=false` → ต่อไฟล์ + สลับเสียง `master_epXX.wav`
+   - เกรดสี `investigative_dark` (`-preset veryfast -crf 23`, ฝังปก A `attached_pic=1`) → บีบ **`< 45 MB`**
+   - ผ่าน **`qa_checker.qa_post_render()` (`ok: true`, `decode_errors: 0`)** + **Final MP4 Verbatim Audio QC ≥ `9/10`** + แตกภาพ 4 เฟรมตรวจด้วย `view_file`
 4. **📦 กฎเหล็กการส่งมอบ (Mandatory Delivery Format):**
    - อัปโหลด MP4 + ปก A ขึ้น **Google Drive** (`gdrive mutate upload --parent 1d9Vucj7nlQ0Dygxd8pAWHqkcgRCPSEBz`) + สร้าง URL Artifacts
    - **ส่งไฟล์วิดีโอ MP4 ขึ้นแชท Telegram โดยตรงด้วย `--video <final_mp4>` ทุกตอน!**
