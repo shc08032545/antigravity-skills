@@ -1,6 +1,6 @@
 ---
 name: hyperframes-studio
-description: 'สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.2 + Cartography v12.3 มาตรฐานเดียวกันทุกตอน (Single Source of Truth: v12_engine/episode_standard.py + Turbo Split-Track Smart-Hold Alpha Renderer + FFmpeg 6.1.1 + Auto Micro-SFX & Foley Director 8 ชุด + Seamless Motion Transitions xfade + Faster-Whisper Word-Level Thai Speech Sync + True Cartography v12.3 Clarity-First แผนที่ย่อย 77 จังหวัด ระยะห่าง กทม. หมุดเลข 1→2→3 ตัวแก้ป้ายทับ + 10× Satellite Loupe + layout_qa ไทย 100% + Animated SVG Cutaways 30fps + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage) พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) และกฎเหล็กห้ามลืม 10 ข้อ Auto-Blocked ใน qa_checker.qa_pre_render() + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 + ส่ง MP4 เข้า Telegram + 3 กล่อง Copy ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน'
+description: 'สร้างวิดีโอสารคดีสืบสวนร่วมสมัย & สารคดีประวัติศาสตร์ v12.2 + Cartography v12.3 มาตรฐานเดียวกันทุกตอน (Single Source of Truth: v12_engine/episode_standard.py + Turbo Split-Track Smart-Hold Alpha Renderer + FFmpeg 6.1.1 + Auto Micro-SFX & Foley Director 8 ชุด + Seamless Motion Transitions xfade + Faster-Whisper Word-Level Thai Speech Sync + True Cartography v12.3 Clarity-First แผนที่ย่อย 77 จังหวัด ระยะห่าง กทม. หมุดเลข 1→2→3 ตัวแก้ป้ายทับ ไร้กรอบขยายดาวเทียม + layout_qa ไทย 100% + Animated SVG Cutaways 30fps + Real HD Motion Video B-Roll + 2.5D Depth-Mask Title + Apex Motion Collage) พร้อมกฎเหล็ก 4 ขั้นตอนบังคับ (/plan → /teamwork → /create → /compact) และกฎเหล็กห้ามลืม 10 ข้อ Auto-Blocked ใน qa_checker.qa_pre_render() + เสียง 3.8 Flash TTS Puck v1beta temp=1 tempo=1.0 + Verbatim QC 10/10 + ส่ง MP4 เข้า Telegram + 3 กล่อง Copy ใช้เมื่อผู้ใช้เลือกเมนู HyperFrames Studio, พิมพ์ /hyperframes, ส่ง /plan /teamwork /create /compact, หรือขอสร้างสารคดี/ข่าวสืบสวน'
 ---
 # HyperFrames Studio — v12.2 + v12.3 Unified Broadcast, Cartography & Turbo Engine Standard (Single Source of Truth: `v12_engine/episode_standard.py`)
 
@@ -20,7 +20,7 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 4. **Clarity-First Broadcast Cartography v12.3 (`v12_engine/cartography_pro.py`):**
    - แผนที่ข่าว 9:16 แบบ `editorial_clarity` แยกสีพื้นน้ำ/บกชัดเจน + ลบอักษรน้ำภาษาอังกฤษจากไทล์ + มาสก์ส่องสว่างพื้นที่เป้าหมาย (`#v12-focus-mask`)
    - มุมขวาบนมี **แผนที่ย่อยประเทศไทย 77 จังหวัด** (`ประเทศไทย` + `↑ เหนือ` + จุด `กทม.` + ภูมิภาคและระยะห่าง กทม.) เข้าใจบริบทพื้นที่ได้ใน < 1 วินาที
-   - เล่าเรื่องด้วยหมุดเลข `1→2→3` + การ์ดใหญ่ `23px/17px Prompt` + เส้นทางเชฟรอนวิ่งตรงจังหวะ GSAP (`strokeDashoffset` + `.v12-route-chevron`) + ตัวแก้ป้ายชน `_layout_callout_cards` กันชนทุกจุดและ `10× Satellite Loupe` + แถบสัญลักษณ์/มาตราส่วนรวมด้านล่าง (`y <= 1385px`)
+   - เล่าเรื่องด้วยหมุดเลข `1→2→3` + การ์ดใหญ่ `23px/17px Prompt` + เส้นทางเชฟรอนวิ่งตรงจังหวะ GSAP (`strokeDashoffset` + `.v12-route-chevron`) + ตัวแก้ป้ายชน `_layout_callout_cards` กันชนทุกจุด และ**ไร้กรอบขยายดาวเทียม 10 เท่า (`show_loupe=False` ค่าเริ่มต้น)** + แถบสัญลักษณ์/มาตราส่วนรวมด้านล่าง (`y <= 1385px`)
    - ใช้ฟอนต์ `Prompt` และ `gsap.min.js` ออฟไลน์ + ผ่าน `_audit_map_pack` (`layout_qa`: 0 อังกฤษ, 0 ป้ายทับ, 0 CSS ต้องห้าม)
 
 ---
@@ -48,7 +48,7 @@ description: 'สร้างวิดีโอสารคดีสืบสว
 
 ### 2️⃣ `/teamwork` — 2 Subagents ทำงานคู่ขนาน (`workspace: "inherit"`)
 - **🎙️ Agent #1 (Audio & Script):** 18–19 บรรทัดไทยล้วน • จบคำถามปลายเปิดอย่างเดียว • `3.8 Flash TTS Puck` (`tempo=1.0`) • รัน **`v12_engine/word_sync.py`** ล็อกซับตรงจังหวะคำพูดจริง (`100%` spelling preserved) • `-14 LUFS` + Beat Drop `0.34 วิ` • Verbatim Audio QC ≥ `9/10` (Raw + Master)
-- **🗺️ Agent #2 (Cartography, Cutaway & B-Roll):** แผนที่ GeoJSON 77 จังหวัด `cartography_pro.py` v12.3 (`editorial_clarity` + แผนที่ย่อย + หมุดเลข 1→2→3 + `10× Satellite Loupe`, ผ่าน `layout_qa` ไทย 100%, 0 ป้ายทับ, `y <= 1385px`) • ผ่าตัด SVG 30fps (`y <= 1380px`, ไทย 100%) • Real HD Video B-Roll 4+ คลิป (ตรวจ Contact Strip ด้วยตาจริง 0 ป้ายอังกฤษ) + ภาพข่าวสด 20+ ภาพ (`PHash v2.0 == 0` ซ้ำ)
+- **🗺️ Agent #2 (Cartography, Cutaway & B-Roll):** แผนที่ GeoJSON 77 จังหวัด `cartography_pro.py` v12.3 (`editorial_clarity` + แผนที่ย่อย + หมุดเลข 1→2→3 **ไร้กรอบขยายดาวเทียม 10 เท่า (`show_loupe=False`)**, ผ่าน `layout_qa` ไทย 100%, 0 ป้ายทับ, `y <= 1385px`) • ผ่าตัด SVG 30fps (`y <= 1380px`, ไทย 100%) • Real HD Video B-Roll 4+ คลิป (ตรวจ Contact Strip ด้วยตาจริง 0 ป้ายอังกฤษ) + ภาพข่าวสด 20+ ภาพ (`PHash v2.0 == 0` ซ้ำ)
 - **🎬 Lead Producer (Main Agent):** รวม `bg_master.mp4` ผ่าน **`v12_engine/motion_transitions.py`** (`26–38` ช็อต, `<= 4.0s`/ช็อต + Whip-Pan / Light-Leak / Fast-Zoom) → ประกอบ `index.html` จาก **`v12_engine/episode_standard.py`** → มิกซ์ Micro-SFX อัตโนมัติผ่าน **`v12_engine/sfx_director.py`** ลง `master_sfx.wav`
 
 ### 3️⃣ `/create` — ผ่าน 10 กฎ QA Gate → ตรวจตาจริง → Turbo Render → ส่งมอบครบชุด
