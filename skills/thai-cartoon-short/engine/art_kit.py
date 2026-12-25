@@ -47,5 +47,11 @@ def render_assets():
         f=os.path.abspath(f"art/{n}.html"); open(f,"w").write(html); man.append(dict(html=f,png=f[:-4]+"png",w=w,h=h,scale=sc))
     json.dump(man,open("art/man.json","w"))
     json.dump({n:v[3] for n,v in A.items()},open("art/scales.json","w"))
-    subprocess.run(["node",str(pathlib.Path(__file__).resolve().parent/"render.cjs"),"art/man.json"],check=True)
+    here = pathlib.Path(__file__).resolve().parent
+    env = dict(os.environ)
+    tk_nm = "/home/antigravity/video-toolkit/node_modules"
+    if os.path.isdir(tk_nm):
+        env["NODE_PATH"] = os.pathsep.join(filter(None, [env.get("NODE_PATH", ""), tk_nm]))
+    renderer = "render_resvg.cjs" if env.get("USE_RESVG", "0") == "1" else "render.cjs"
+    subprocess.run(["node", str(here / renderer), "art/man.json"], check=True, env=env)
     print(len(man),"assets")

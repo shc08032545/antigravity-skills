@@ -16,6 +16,10 @@ Windows, macOS หรือ Linux พร้อม Python 3 (`pip install -r requ
 - `engine/art_kit.py` ตัวช่วยวาด (`T R card add`) ฉากพื้นฐาน ป้ายแบรนด์ "ภาพจำลอง"
 - `engine/engine.py` `@shot(a,b)` `L()` `ch()` `pop()` ; `engine/compositor.py` shots | stills | render
 - `engine/foley.py` `mix.py` เสียงสังเคราะห์และผสมเสียง ; `voice_prep.py` `align_captions.py` `qa_gate.py`
+- `engine/render_resvg.cjs` เรนเดอร์ SVG→PNG ด้วย Rust (`@resvg/resvg-js`, ตั้ง `USE_RESVG=1`) เร็วกว่า Chrome และไม่ต้องเปิดเบราว์เซอร์
+- `engine/layout_qa.py` ตรวจอัตโนมัติก่อนเรนเดอร์ (หัวลุงแดงโดนทับ/ป้ายแบรนด์ทับ/หัวโดนขอบจอ — แรงบันดาลใจจาก `givemotion check`)
+- `engine/align_stable.py` จับเวลาเสียงพากย์ไทยระดับคำด้วย `stable-ts` (Forced Alignment แม่นกว่า `--engine silence`)
+- `engine/trace_prop.py` แปลงภาพพร็อพ PNG/JPG เป็นเวกเตอร์ SVG ด้วย `vtracer` ; `engine/rough_fx.cjs` เส้นวาดมือ/แรเงาด้วย `roughjs` ; `engine/lipsync_rhubarb.py` ถอดรูปปาก 2D (A–H, X) ด้วย `rhubarb`
 - `episodes/spelling2485/` ตัวอย่างครบหนึ่งตอน: `art_ep.py` `shots.py` `cues.py` `tts.txt` `captions.json`
 - `ref/lung_daeng.jpg` ภาพอ้างอิงสไตล์ที่อนุมัติแล้ว
 
