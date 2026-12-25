@@ -1,4 +1,6 @@
-"""foley.py — numpy-synth ambience/SFX (สังเคราะห์ด้วย numpy ทั้งหมด). usage: python3 foley.py <outdir>  → 44.1k mono wavs"""
+"""foley.py v3 — numpy-synth ambience/SFX + Signature Vintage Thai Pentatonic BGM + shopkeeper SFX.
+usage: python3 foley.py <outdir>  -> 44.1k mono wavs
+"""
 import numpy as np, sys, os, wave
 from scipy.signal import butter, sosfilt
 SR = 44100; rng = np.random.default_rng(7)
@@ -16,7 +18,6 @@ def click(n, f=1800, dec=.02, g=1):
     t = np.arange(n) / SR; return g * np.sin(2 * np.pi * f * t) * np.exp(-t / dec) * (1 + .3 * noise(n))
 
 def rail_clatter(dur=20, spd=1.0):
-    """bogie joints: paired clicks ~0.11s apart every ~0.6s (speed scaled), low thud + rumble"""
     n = int(dur * SR); y = np.zeros(n); per = .62 / spd; t = .1
     while t < dur - .5:
         for k, off in enumerate((0, .11)):
@@ -39,7 +40,7 @@ def murmur(dur=20, lo=300, hi=2500):
 def fan(dur=20):
     n = int(dur * SR); t = np.arange(n) / SR; return norm(bp(pink(n), 200, 900) * (1 + .4 * np.sin(2 * np.pi * 5.2 * t)) + .3 * lp(pink(n), 120), .5)
 def wind_birds(dur=20):
-    n = int(dur * SR); w = lp(pink(n), 700) * .8; t = np.arange(n) / SR; y = w.copy()
+    n = int(dur * SR); w = lp(pink(n), 700) * .8; y = w.copy()
     for _ in range(int(dur / 2.5)):
         s = rng.uniform(0, dur - .6); L = int(.18 * SR); tt = np.arange(L) / SR
         f = 3200 + 900 * np.sin(2 * np.pi * (14 + rng.uniform(0, 8)) * tt)
@@ -79,9 +80,83 @@ def pad(dur=20):
     n = int(dur * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * t + p) * a for f, a, p in ((130.8, 1, 0), (196, .7, 1), (261.6, .5, 2), (329.6, .3, 3)))
     return norm(y * (.85 + .15 * np.sin(2 * np.pi * .12 * t)), .5)
 
+# ---- v3 NEW: Signature Vintage Thai Pentatonic Acoustic/Khim BGM + Shopkeeper SFX ----
+def _pluck(freq, dur=0.7, bright=0.35):
+    """Warm plucked acoustic/khim-like note with gentle wooden resonance."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    y = (np.sin(2 * np.pi * freq * t) * np.exp(-t / .28)
+         + bright * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t / .16)
+         + 0.14 * np.sin(2 * np.pi * 3 * freq * t) * np.exp(-t / .09))
+    attack = np.minimum(1.0, t / 0.008)
+    return y * attack
+
+def thai_bgm(dur=24.0):
+    """Signature warm vintage Thai C-pentatonic storybook BGM loop (96 BPM, soft khim/guitar + bass)."""
+    n = int(dur * SR); y = np.zeros(n, np.float32)
+    step = 60.0 / 96.0 / 2.0  # eighth note = 0.3125s
+    # Warm Thai pentatonic melody motif (C4, D4, E4, G4, A4, C5, D5)
+    mel = [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63,
+           261.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66, 0.0]
+    bass = [130.81, 0, 0, 0, 196.00, 0, 0, 0, 110.00, 0, 0, 0, 146.83, 0, 196.00, 0]
+    idx = 0; t = 0.0
+    while t < dur - 0.4:
+        f = mel[idx % len(mel)]
+        if f > 0:
+            p = _pluck(f, 0.65, 0.32) * 0.42
+            i = int(t * SR); m = min(len(p), n - i); y[i:i + m] += p[:m]
+        bf = bass[idx % len(bass)]
+        if bf > 0:
+            bp_note = _pluck(bf, 0.95, 0.12) * 0.55
+            i = int(t * SR); m = min(len(bp_note), n - i); y[i:i + m] += bp_note[:m]
+        idx += 1; t += step
+    # Warm lowpass & gentle fade at loop edges so tiling is seamless
+    y = lp(y, 2600) * env(n, 0.15, 0.25)
+    return norm(y, 0.55)
+
+def shop_bell():
+    """Bright vintage wooden shop door brass bell (กระดิ่งหน้าร้านชำ)."""
+    n = int(1.3 * SR); y = np.zeros(n)
+    for start, amp in ((0.0, 1.0), (0.14, 0.72), (0.29, 0.45)):
+        i = int(start * SR); m = min(int(0.85 * SR), n - i); t = np.arange(m) / SR
+        bell = (np.sin(2 * np.pi * 2480 * t) * np.exp(-t / 0.28)
+                + 0.55 * np.sin(2 * np.pi * 4970 * t) * np.exp(-t / 0.16)
+                + 0.25 * np.sin(2 * np.pi * 7420 * t) * np.exp(-t / 0.09))
+        y[i:i + m] += amp * bell * np.minimum(1.0, t / 0.004)
+    return norm(y, 0.78)
+
+def whoosh():
+    """Soft whip-pan / scene transition air whoosh."""
+    n = int(0.38 * SR); t = np.arange(n) / SR
+    w = bp(pink(n), 350, 2600) * np.sin(np.pi * t / 0.38) ** 2
+    return norm(w, 0.65)
+
+def drawer():
+    """Wooden cash drawer slide + soft clunk."""
+    n = int(0.55 * SR); t = np.arange(n) / SR
+    slide = bp(pink(n), 180, 1100) * np.exp(-((t - 0.18) / 0.12) ** 2)
+    clunk = np.sin(2 * np.pi * 115 * np.maximum(0, t - 0.34)) * np.exp(-np.maximum(0, t - 0.34) / 0.04) * (t >= 0.34)
+    return norm(slide * 0.7 + clunk * 0.9, 0.80)
+
+def meow():
+    """Cute soft ginger cat 'mrr-ow' chirp for เจ้าส้ม."""
+    n = int(0.52 * SR); t = np.arange(n) / SR
+    f = 620 + 280 * np.sin(np.pi * (t / 0.52) ** 0.85) - 180 * (t / 0.52)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = (np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.18 * np.sin(3 * ph)) * np.sin(np.pi * t / 0.52) ** 1.4
+    return norm(lp(y, 2400), 0.62)
+
 if __name__ == "__main__":
     o = sys.argv[1]; os.makedirs(o, exist_ok=True)
-    for nm, x in (("clatter", rail_clatter(24)), ("diesel", diesel_idle(24)), ("murmur", murmur(24)), ("fan", fan(24)), ("wind", wind_birds(24)),
-                  ("steps", footsteps(24)), ("chime", chime()), ("horn", horn()), ("coin", coin_clink()), ("paper", paper_whoosh()), ("stamp", stamp()), ("pad", pad(24)), ("water", water_lap(24)), ("boom", boom())):
+    stems = (
+        ("clatter", rail_clatter(24)), ("diesel", diesel_idle(24)), ("murmur", murmur(24)),
+        ("fan", fan(24)), ("wind", wind_birds(24)), ("steps", footsteps(24)),
+        ("chime", chime()), ("horn", horn()), ("coin", coin_clink()),
+        ("paper", paper_whoosh()), ("stamp", stamp()), ("pad", pad(24)),
+        ("water", water_lap(24)), ("boom", boom()),
+        # v3 new stems
+        ("thai_bgm", thai_bgm(24)), ("shop_bell", shop_bell()),
+        ("whoosh", whoosh()), ("drawer", drawer()), ("meow", meow()),
+    )
+    for nm, x in stems:
         save(f"{o}/{nm}.wav", x)
     print("ok", os.listdir(o))

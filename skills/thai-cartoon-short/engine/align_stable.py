@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""align_stable.py — Word-level Thai forced alignment using jianfch/stable-ts (stable_whisper).
-Aligns tts.txt directly to voice.wav and outputs exact captions.json compatible with thai-cartoon-short.
+"""align_stable.py v3 — Word-level Thai forced alignment using jianfch/stable-ts (stable_whisper).
+Decodes WAV via ffmpeg 16kHz float32 PCM (immune to PyAV version conflicts) and outputs exact captions.json.
 Usage: python3 align_stable.py --tts tts.txt --wav assets/voice_proc.wav --out captions.json [--model small]
 """
 import argparse, json, subprocess, sys
+import numpy as np
 import stable_whisper
 
 
@@ -22,11 +23,16 @@ def main():
             capture_output=True, text=True, check=True,
         ).stdout.strip()
     )
+    raw_pcm = subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", a.wav, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"]
+    )
+    audio_np = np.frombuffer(raw_pcm, np.float32)
+
     lines = [l.strip() for l in open(a.tts, encoding="utf-8") if l.strip()]
     full_text = "\n".join(lines)
 
     model = stable_whisper.load_faster_whisper(a.model, device="cpu", compute_type="int8")
-    result = model.align(a.wav, full_text, language=a.lang, original_split=True)
+    result = model.align(audio_np, full_text, language=a.lang, original_split=True)
 
     cap_lines = []
     segs = result.segments

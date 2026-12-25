@@ -11,7 +11,7 @@ from engine import SH, OVER, clamp, load, scales, T, S, frame
 import shots
 
 HEAD_PREFIXES = ("head_",)
-BG_PREFIXES = ("bg_", "vig", "brand", "sim", "body_", "front_", "mouth_")
+BG_PREFIXES = ("bg_", "vig", "brand", "sim", "body_", "front_", "mouth_", "cat_")
 
 
 def render_mask(n, M, alpha, z, cx, cy, par):

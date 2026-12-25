@@ -1,4 +1,6 @@
-"""mix_real.py — realistic scene-bed mix. usage: python3 mix.py voice.wav <episode_dir> → assets/master.wav (−14 LUFS / −1 dBTP)"""
+"""mix.py v3 — realistic scene-bed mix + Thai BGM & v3 SFX stems.
+usage: python3 mix.py voice.wav <episode_dir> -> assets/master.wav (-14 LUFS / -1 dBTP)
+"""
 import json, sys, os, subprocess, wave, numpy as np
 from scipy.signal import butter, sosfilt
 SR = 44100
@@ -10,6 +12,7 @@ def rd(p):
     return x
 def wr(p, x):
     x = np.clip(x, -1, 1); w = wave.open(p, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes()); w.close()
+
 CAP = json.load(open("captions.json", encoding="utf-8")); L = {l["i"]: l["start"] for l in CAP["lines"]}
 EP = sys.argv[2]
 voice_p = sys.argv[1]
@@ -17,7 +20,8 @@ vox = rd(voice_p) if os.path.exists(voice_p) else None
 TOTAL = float(os.environ.get("TOTAL", CAP["duration"] + 1.2))
 if vox is not None: TOTAL = max(TOTAL, len(vox) / SR + 1.2)
 N = int(TOTAL * SR); F = "assets/foley/"
-G = {k: rd(F + k + ".wav") for k in "murmur fan wind steps chime coin paper stamp pad water boom".split()}
+ALL_STEMS = "murmur fan wind steps chime coin paper stamp pad water boom thai_bgm shop_bell whoosh drawer meow".split()
+G = {k: rd(F + k + ".wav") for k in ALL_STEMS if os.path.exists(F + k + ".wav")}
 SH = {s[0]: s[1] for s in json.load(open("shots.json"))}
 ST = [L[i] for i in range(len(L))]; EN = ST[1:] + [TOTAL]
 ns = {}; exec(open(os.path.join(EP, "cues.py"), encoding="utf-8").read().split("# CUES")[0], ns); BED = ns["BED"]
@@ -26,11 +30,13 @@ for s, (a, b) in enumerate(zip(ST, EN)):
     i0, i1 = int(a * SR), min(N, int(b * SR)); seg = np.zeros(N, np.float32)
     lo, hi = max(0, i0 - XF), min(N, i1 + XF)
     for stem, g in BED[s % len(BED)].items():
+        if stem not in G: continue
         x = G[stem]; m = hi - lo; seg[lo:hi] += g * np.tile(x, m // len(x) + 2)[:m]
     ramp = np.zeros(N, np.float32); r = np.ones(hi - lo, np.float32)
     n = min(XF, hi - lo); r[:n] = np.linspace(0, 1, n); r[-n:] = np.minimum(r[-n:], np.linspace(1, 0, n)); ramp[lo:hi] = r
     bed += seg * ramp
 def hit(name, t, g=.7):
+    if name not in G: return
     x = G[name]; i = int(t * SR)
     if 0 <= i < N: m = min(len(x), N - i); bed[i:i + m] += g * x[:m]
 exec(open(os.path.join(EP, "cues.py"), encoding="utf-8").read().split("# CUES")[1])

@@ -11,14 +11,15 @@ description: ทำคลิปสารคดีการ์ตูน 9:16 ซ�
 Windows, macOS หรือ Linux พร้อม Python 3 (`pip install -r requirements.txt`), Node.js + npm, Google Chrome หรือ Edge (หรือตั้งตัวแปร `CHROME`), ffmpeg และ ffprobe ใน PATH
 และฟอนต์ Noto CJK ถ้ามีตัวอักษรญี่ปุ่น/จีนในภาพ
 
-## โครงสร้าง
-- `engine/lung.py` ตัวละคร: ท่า wave idle shock hold chin paint desk ; สีหน้า smile neutral o sad happy think (+กะพริบตา)
-- `engine/art_kit.py` ตัวช่วยวาด (`T R card add`) ฉากพื้นฐาน ป้ายแบรนด์ "ภาพจำลอง"
-- `engine/engine.py` `@shot(a,b)` `L()` `ch()` `pop()` ; `engine/compositor.py` shots | stills | render
-- `engine/foley.py` `mix.py` เสียงสังเคราะห์และผสมเสียง ; `voice_prep.py` `align_captions.py` `qa_gate.py`
-- `engine/render_resvg.cjs` เรนเดอร์ SVG→PNG ด้วย Rust (`@resvg/resvg-js`) เหมาะสำหรับเลเยอร์ไม่มีข้อความไทย (ฉาก/ไอคอน/ตัวละคร); เลเยอร์ที่มีข้อความภาษาไทยให้ใช้ Chrome (`render.cjs`, ค่าเริ่มต้น) เพื่อให้ HarfBuzz จัดรูปสระอำ `ำ`/วรรณยุกต์ไม่ซ้อนทับกัน
+## โครงสร้าง (v3.0)
+- `engine/lung.py` ตัวละครลุงแดง 10 ท่า: `wave`, `idle`, `shock`, `hold`, `chin`, `paint`, `desk`, **`point_up`**, **`shrug`**, **`hold_prop`** (ถือพร็อพสะอาดไม่ติดป้าย) ; 7 สีหน้า `smile`, `neutral`, `o`, `sad`, `happy`, `think`, **`look_up`** (+ กะพริบตา) ; 9 รูปปาก Rhubarb (`mouth_A..H, X`)
+- `engine/cat.py` แมวส้ม **"เจ้าส้ม"** คู่หูร้านชำ 4 อารมณ์ (`cat_sit`, `cat_curious`, `cat_shock`, `cat_sleep`)
+- `engine/art_kit.py` ตัวช่วยวาด (`T`, `R`, `card`, **`rcard`** เส้นวาดมือ Rough.js, `add`), ป้ายแบรนด์ `"เรื่องลับไทย"`, `"ภาพจำลอง"` และ **Auto-Hybrid Renderer** (ข้อความไทย → Chrome HarfBuzz 100% ไร้สระอำซ้อน ; เลเยอร์ไร้ข้อความ → Rust `resvg-js`)
+- `engine/engine.py` `@shot(a,b)`, `L()`, `ch()`, **`ch_lip()`** (Rhubarb Lip Sync + Squash/Stretch), **`cat()`**, **`boil()`** (6fps Line Boil), `pop()`, ละอองฝุ่นต้องแสงแดด และ Crossfade เปลี่ยนช็อต ; `engine/compositor.py` shots | stills | render
+- `engine/foley.py` `mix.py` ดนตรีพื้นหลังแนวไทยย้อนยุค **`thai_bgm`** + SFX ร้านชำ (**`shop_bell`**, **`whoosh`**, **`drawer`**, **`meow`**) และเสียงสังเคราะห์ครบชุด ; `voice_prep.py` `align_captions.py` `qa_gate.py`
+- `engine/render_resvg.cjs` เรนเดอร์ SVG→PNG ไร้ข้อความด้วย Rust (`@resvg/resvg-js`) ; เลเยอร์มีข้อความไทยใช้ Chrome (`render.cjs`) อัตโนมัติในโหมด `hybrid`
 - `engine/layout_qa.py` ตรวจอัตโนมัติก่อนเรนเดอร์ (หัวลุงแดงโดนทับ/ป้ายแบรนด์ทับ/หัวโดนขอบจอ — แรงบันดาลใจจาก `givemotion check`)
-- `engine/align_stable.py` จับเวลาเสียงพากย์ไทยระดับคำด้วย `stable-ts` (Forced Alignment แม่นกว่า `--engine silence`)
+- `engine/align_stable.py` จับเวลาเสียงพากย์ไทยระดับคำด้วย `stable-ts` (ffmpeg PCM input แม่นกว่า `--engine silence`)
 - `engine/trace_prop.py` แปลงภาพพร็อพ PNG/JPG เป็นเวกเตอร์ SVG ด้วย `vtracer` ; `engine/rough_fx.cjs` เส้นวาดมือ/แรเงาด้วย `roughjs` ; `engine/lipsync_rhubarb.py` ถอดรูปปาก 2D (A–H, X) ด้วย `rhubarb`
 - `episodes/spelling2485/` ตัวอย่างครบหนึ่งตอน: `art_ep.py` `shots.py` `cues.py` `tts.txt` `captions.json`
 - `ref/lung_daeng.jpg` ภาพอ้างอิงสไตล์ที่อนุมัติแล้ว

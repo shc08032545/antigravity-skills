@@ -1,4 +1,5 @@
-# ลุงแดง — layered parts (body / front arms / head by mood). Char coords: feet (542,1755), neck pivot (542,690)
+# ลุงแดง v3 — layered parts (body / front arms / head by mood / Rhubarb lip-sync mouths).
+# Char coords: feet (542,1755), neck pivot (542,690)
 import random, math, re
 L="#4A2A1C"
 def P(d,fill,sw=3.5,stroke=L,extra=""): return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round" {extra}/>'
@@ -61,6 +62,18 @@ OPEN_HAND=_xf(_wave_seg,(0,0),math.radians(-26),(854,849))
 OPEN_LINES=[_xf(d,(0,0),math.radians(-26),(854,849)) for d in ("M846 786 C862 804 868 826 866 848","M868 786 C884 798 906 800 922 790","M890 746 L886 768","M914 754 L908 774","M934 770 L926 788")]
 FIST_HAND="C 36 -14 44 -34 40 -52 C 36 -70 16 -78 0 -74 C -18 -80 -38 -68 -40 -52 C -48 -36 -42 -14 -27 -1"
 FIST_LINES=["M -34 -50 C -18 -40 0 -38 10 -28","M -20 -74 C -18 -66 -18 -60 -16 -54","M 0 -74 C 2 -66 2 -60 4 -54","M 20 -70 C 22 -64 22 -58 22 -52","M -28 -55 C -8 -48 16 -48 34 -54"]
+# Continuous pointing hand: curled pinky/ring/middle on +x, straight index finger up at -y, tucked thumb on -x
+POINT_HAND=(
+    "C 38 -14 42 -36 34 -52 C 28 -64 16 -64 12 -52 "
+    "C 12 -78 12 -112 4 -126 C -2 -134 -14 -132 -16 -120 C -18 -104 -16 -76 -16 -54 "
+    "C -28 -56 -40 -44 -40 -28 C -40 -14 -34 -4 -27 -1"
+)
+POINT_LINES=[
+    "M 12 -52 C 18 -44 22 -36 20 -26",
+    "M 24 -48 C 28 -40 30 -32 28 -24",
+    "M -16 -54 C -4 -44 10 -44 22 -50",
+    "M -28 -36 C -16 -32 -6 -28 2 -20",
+]
 def _rot(v,a): return (v[0]*math.cos(a)-v[1]*math.sin(a), v[0]*math.sin(a)+v[1]*math.cos(a))
 def forearm(cid,E,W,hand="fist",hdir=None,mirror=False,extra=""):
     """one continuous outline: elbow -> wrist -> hand -> wrist -> elbow. mirror flips the hand (viewer-left arm)."""
@@ -75,8 +88,8 @@ def forearm(cid,E,W,hand="fist",hdir=None,mirror=False,extra=""):
             if len(buf)==2:
                 x,y=buf; x=-x if mirror else x; r=_rot((x,y),ang); out.append(f"{W[0]+r[0]:.1f} {W[1]+r[1]:.1f}"); buf=[]
         return " ".join(out)
-    body = OPEN_HAND if hand=="open" else FIST_HAND
-    # template runs from +x wrist side to -x wrist side; mirrored runs from -x to +x
+    body = OPEN_HAND if hand=="open" else (POINT_HAND if hand=="point" else FIST_HAND)
+    lines_h = OPEN_LINES if hand=="open" else (POINT_LINES if hand=="point" else FIST_LINES)
     sgn = -1 if mirror else 1
     a=(E[0]+sgn*n[0]*we, E[1]+sgn*n[1]*we); b=(W[0]+sgn*nh[0]*ww, W[1]+sgn*nh[1]*ww)
     c=(W[0]-sgn*nh[0]*ww, W[1]-sgn*nh[1]*ww); e=(E[0]-sgn*n[0]*we, E[1]-sgn*n[1]*we)
@@ -86,7 +99,7 @@ def forearm(cid,E,W,hand="fist",hdir=None,mirror=False,extra=""):
           f" Q{q2[0]:.1f} {q2[1]:.1f} {e[0]:.1f} {e[1]:.1f} "
           f"C{e[0]-d[0]*50:.1f} {e[1]-d[1]*50:.1f} {a[0]-d[0]*50:.1f} {a[1]-d[1]*50:.1f} {a[0]:.1f} {a[1]:.1f}Z")
     inner=S(f"M{e[0]:.0f} {e[1]:.0f} Q{q2[0]:.0f} {q2[1]:.0f} {c[0]:.0f} {c[1]:.0f}","#A8643F",22,.45)
-    for l in (OPEN_LINES if hand=="open" else FIST_LINES): inner+=S(tr(l),"#9C5A38",3.5,.75)
+    for l in lines_h: inner+=S(tr(l),"#9C5A38",3.5,.75)
     return P(path,"url(#skin)")+clipped(cid,path,inner)+extra
 
 # ---------- shirt with selectable sleeves ----------
@@ -119,6 +132,12 @@ def cloth():
     for k in range(356,450,13): o+=S(f"M{k} 1118 q{random.randint(-4,4)} 18 {random.randint(-6,6)} 34","#C5483A",5)
     return o
 
+# ---------- mustache helper (shared between head() and Rhubarb mouth_overlay()) ----------
+MUSTACHE_SVG = (
+    P("M542 598 C520 588 494 596 482 614 C474 626 462 630 452 626 C466 646 494 640 514 630 C526 624 536 620 542 622 C550 620 560 624 572 630 C592 640 620 646 634 626 C624 630 612 626 604 614 C590 596 564 588 542 598Z","#E6E1D8",2.5)
+    + "".join(S(f"M{540-k*8} {603+k*1.5:.0f} q-9 8 -15 {18-k}","#A9A298",1.8,.8)+S(f"M{545+k*8} {603+k*1.5:.0f} q9 8 15 {18-k}","#A9A298",1.8,.8) for k in range(9))
+)
+
 # ---------- head ----------
 def head(mood="smile",blink=False):
     random.seed(11)
@@ -131,7 +150,7 @@ def head(mood="smile",blink=False):
     o+=P(face,"url(#skin)",4)
     f=F("M682 440 C690 560 650 660 560 694 C610 640 648 560 640 440Z","#A35F3B",.45,18)+F("M400 330 H690 V420 C600 384 480 384 400 420Z","#9C5A38",.35,9)+F("M440 420 C490 380 560 385 590 400 C540 420 480 430 440 470Z","#FFE0BC",.6,18)
     o+=clipped("cf",face,f)
-    lift = -12 if mood=="o" else 0
+    lift = -12 if mood in ("o","look_up") else 0
     for d in ("M476 396 C515 386 565 386 606 396","M490 374 C520 367 560 367 592 374"): o+=S(d,"#A8643F",3.5,.55)
     o+='<ellipse cx="453" cy="558" rx="48" ry="38" fill="url(#cheek)"/><ellipse cx="632" cy="558" rx="48" ry="38" fill="url(#cheek)"/>'
     for cx,sx in ((478,1),(604,-1)):
@@ -141,10 +160,15 @@ def head(mood="smile",blink=False):
         elif mood=="happy":
             o+=S(f"M{cx-38} 502 C{cx-18} 472 {cx+18} 472 {cx+38} 501",L,8)
         else:
-            k = 1.2 if mood=="o" else 1.0
+            k = 1.2 if mood=="o" else (1.08 if mood=="look_up" else 1.0)
             ew=f"M{cx-36} 498 C{cx-20} {498-28*k:.0f} {cx+20} {498-28*k:.0f} {cx+36} 498 C{cx+18} {498+18*k:.0f} {cx-18} {498+18*k:.0f} {cx-36} 498Z"
             o+=F(ew,"#FDF7EF")
-            iy = 482 if mood=="think" else 494; ix = cx+9 if mood=="think" else cx+2; r = 16 if mood=="o" else 19
+            if mood=="look_up":
+                iy, ix, r = 478, cx+2, 18
+            elif mood=="think":
+                iy, ix, r = 482, cx+9, 19
+            else:
+                iy, ix, r = 494, cx+2, (16 if mood=="o" else 19)
             o+=clipped(f"eye{cx}",ew,f'<circle cx="{ix}" cy="{iy}" r="{r}" fill="url(#iris)"/><circle cx="{ix}" cy="{iy}" r="8" fill="#170A05"/><circle cx="{ix-7}" cy="{iy-8}" r="6" fill="#fff"/><circle cx="{ix+7}" cy="{iy+7}" r="2.6" fill="#fff"/>')
             o+=S(f"M{cx-40} 499 C{cx-22} {498-30*k:.0f} {cx+22} {498-30*k:.0f} {cx+40} 497",L,7)
         o+=S(f"M{cx-24} 514 C{cx-6} 521 {cx+12} 520 {cx+27} 512",L,2.5,.6)
@@ -160,7 +184,7 @@ def head(mood="smile",blink=False):
     o+=S("M512 562 C500 574 508 590 524 588 C534 600 556 600 566 588 C582 590 590 574 578 560",L,3.5,.85)
     o+=F("M532 500 C536 530 532 555 528 566 C538 572 548 560 544 500Z","#FFE0BC",.7,3)
     o+=S("M498 562 C480 588 468 608 466 628","#A8643F",3.5,.6)+S("M588 560 C606 586 616 606 618 628","#A8643F",3.5,.6)
-    if mood in ("smile","happy"):
+    if mood in ("smile","happy","look_up"):
         m="M492 622 C520 630 568 630 596 620 C586 656 566 668 542 668 C520 668 500 654 492 622Z"
         o+=P(m,"#6E251C",3)+clipped("cm",m,'<rect x="486" y="618" width="120" height="20" fill="#FBF3E4"/><ellipse cx="544" cy="668" rx="34" ry="17" fill="#D9685C"/>')
         o+=S("M512 678 C530 686 558 686 574 676","#A8643F",4,.7)
@@ -172,8 +196,7 @@ def head(mood="smile",blink=False):
         o+=S("M522 648 C540 644 560 646 580 636",L,6)+S("M528 668 C540 674 556 672 568 666","#A8643F",4,.6)
     else:
         o+=S("M510 640 C528 650 560 650 580 640",L,6)+S("M524 668 C536 674 552 674 564 668","#A8643F",4,.6)
-    o+=P("M542 598 C520 588 494 596 482 614 C474 626 462 630 452 626 C466 646 494 640 514 630 C526 624 536 620 542 622 C550 620 560 624 572 630 C592 640 620 646 634 626 C624 630 612 626 604 614 C590 596 564 588 542 598Z","#E6E1D8",2.5)
-    for k in range(9): o+=S(f"M{540-k*8} {603+k*1.5:.0f} q-9 8 -15 {18-k}","#A9A298",1.8,.8)+S(f"M{545+k*8} {603+k*1.5:.0f} q9 8 15 {18-k}","#A9A298",1.8,.8)
+    o+=MUSTACHE_SVG
     hair="M398 500 C376 420 384 336 448 304 C482 272 560 268 604 290 C668 304 704 368 690 494 L672 500 C672 456 668 420 650 394 C614 366 586 368 552 356 C520 380 464 374 436 398 C420 422 416 456 416 500Z"
     o+=P(hair,"#BDB8B0",4)
     h=F("M600 290 C680 320 710 400 690 500 L660 500 C668 400 650 340 600 290Z","#7E7972",.7,9)
@@ -183,6 +206,28 @@ def head(mood="smile",blink=False):
     o+=clipped("ch",hair,h)+'</g>'
     o+='<g filter="url(#b3)" opacity=".55">'+S("M404 470 C403 520 410 575 432 620","#FFE7B0",6,.8)+'</g>'
     return o
+
+# ---------- Rhubarb Lip Sync mouth overlays (A-H, X) ----------
+MOUTH_VISEMES = ["A", "B", "C", "D", "E", "F", "G", "H", "X"]
+def mouth_overlay(viseme="X"):
+    patch = '<ellipse cx="543" cy="648" rx="64" ry="37" fill="url(#skin)"/>'
+    if viseme in ("X", "A"):
+        m = S("M512 644 C530 652 558 652 576 644", L, 5.5) + S("M526 668 C538 674 552 674 562 668", "#A8643F", 3.5, .6)
+    elif viseme == "B":
+        m = P("M504 632 C526 638 562 638 584 632 C578 652 562 658 544 658 C526 658 510 652 504 632Z", "#FBF3E4", 3) + S("M510 645 H578", "#C8B8A2", 2.5, .8)
+    elif viseme == "C":
+        m = P("M500 628 C524 634 564 634 588 628 C582 658 564 668 544 668 C524 668 506 658 500 628Z", "#6E251C", 3) + '<rect x="506" y="628" width="76" height="11" rx="4" fill="#FBF3E4"/><ellipse cx="544" cy="662" rx="22" ry="8" fill="#D9685C"/>'
+    elif viseme == "D":
+        m = P("M498 624 C524 630 564 630 590 624 C584 666 566 678 544 678 C522 678 504 666 498 624Z", "#6E251C", 3.2) + '<rect x="506" y="625" width="76" height="12" rx="4" fill="#FBF3E4"/><ellipse cx="544" cy="668" rx="26" ry="11" fill="#D9685C"/>'
+    elif viseme == "E":
+        m = '<ellipse cx="544" cy="649" rx="22" ry="20" fill="#6E251C" stroke="#4A2A1C" stroke-width="3.2"/><ellipse cx="544" cy="659" rx="14" ry="7" fill="#D9685C"/>'
+    elif viseme == "F":
+        m = '<ellipse cx="544" cy="648" rx="15" ry="15" fill="#6E251C" stroke="#4A2A1C" stroke-width="3.2"/><ellipse cx="544" cy="655" rx="9" ry="5" fill="#D9685C"/>'
+    elif viseme == "G":
+        m = P("M506 634 C526 638 562 638 582 634 C576 649 560 652 544 652 C528 652 512 649 506 634Z", "#FBF3E4", 3) + S("M514 654 C530 660 558 660 574 654", "#C97D64", 4.5, .85)
+    else:
+        m = P("M502 628 C524 634 564 634 586 628 C580 660 562 668 544 668 C526 668 508 660 502 628Z", "#6E251C", 3) + '<ellipse cx="544" cy="656" rx="22" ry="11" fill="#E07668"/>'
+    return '<g transform="rotate(-3 540 640)">' + patch + m + MUSTACHE_SVG + '</g>'
 
 # ---------- poses: (body_svg, front_svg) ----------
 def cuff(side):
@@ -217,6 +262,16 @@ def pose(name):
         body=base+forearm("fr",(752,985),(866,852),"open",hdir=(.25,-1))+forearm("fl",(332,985),(218,852),"open",hdir=(-.25,-1),mirror=True)+shirt("out","out")+cloth()
     elif name=="hold":
         body=base+shirt("out","out")+cloth()+paper_held()+forearm("fr",(752,975),(668,1062),"fist",hdir=(-.75,-.65))+forearm("fl",(332,975),(416,1062),"fist",hdir=(.75,-.65),mirror=True)+cuff("R")+cuff("L")
+    elif name=="hold_prop":
+        # Clean two-hand prop hold (NO hardcoded paper — place custom episode prop between body & front!)
+        body=base+shirt("out","out")+cloth()
+        front=forearm("fr",(752,975),(668,1062),"fist",hdir=(-.75,-.65))+forearm("fl",(332,975),(416,1062),"fist",hdir=(.75,-.65),mirror=True)+cuff("R")+cuff("L")
+    elif name=="point_up":
+        # Continuous arm & pointing index finger upward toward top cards/data
+        body=base+arm_down(True)+forearm("fp",(752,980),(856,775),"point",hdir=(.12,-1))+shirt("down","out")+cloth()
+    elif name=="shrug":
+        # Expressive two-hand open shrug for plot twists and closing questions
+        body=base+forearm("sr",(752,988),(876,928),"open",hdir=(.62,-.78))+forearm("sl",(332,988),(208,928),"open",hdir=(-.62,-.78),mirror=True)+shirt("out","out")+cloth()
     elif name=="chin":
         body=base+arm_down(True)+shirt("down","out")+cloth()
         front=forearm("fr",(748,972),(622,790),"fist",hdir=(-.55,-.84))
@@ -227,5 +282,6 @@ def pose(name):
         body=base+shirt("out","out")+cloth()
         front=table()+forearm("fr",(752,975),(650,1122),"fist",hdir=(-.7,.45))+forearm("fl",(332,975),(432,1124),"fist",hdir=(.7,.45),mirror=True)+cuff("R")+cuff("L")+S("M628 1112 L580 1188",L,16)+S("M628 1112 L580 1188","#F1EEDF",9)
     return body,front
-MOODS=["smile","neutral","o","sad","happy","think"]
-POSES=["wave","idle","shock","hold","chin","paint","desk"]
+
+MOODS=["smile","neutral","o","sad","happy","think","look_up"]
+POSES=["wave","idle","shock","hold","chin","paint","desk","point_up","shrug","hold_prop"]
